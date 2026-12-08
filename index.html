@@ -70,6 +70,15 @@ tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
 .empty{padding:56px 16px;text-align:center;color:var(--mut)}
 .note{margin:0;font-size:13px;color:var(--mut)}
 #toast{position:fixed;right:20px;bottom:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:30}
+/* popup ผลการบันทึก */
+#pop{position:fixed;inset:0;background:rgba(11,27,58,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+#pop .box{background:#fff;border-radius:16px;padding:28px 28px 22px;width:min(380px,100%);text-align:center;box-shadow:0 20px 50px rgba(11,27,58,.35)}
+#pop .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
+#pop .ic.run{border:5px solid #E0E7FF;border-top-color:var(--pri);animation:sp 1s linear infinite}
+#pop .ic.ok{background:#DCFCE7;color:var(--go)}#pop .ic.warn{background:#FEF3C7;color:#B45309}
+#pop h3{margin:0 0 4px;font-size:18px}#pop p{margin:0;color:var(--mut);font-size:13px;word-break:break-word}
+#pop .btn{margin-top:18px;min-width:110px;justify-content:center}
+@keyframes sp{to{transform:rotate(360deg)}}
 #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:40}
 #gate .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;max-width:420px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
 #gate h2{margin:0 0 8px;font-size:18px}#gate p{color:var(--mut);margin:6px 0 16px}
@@ -123,6 +132,7 @@ tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
  </section>
  <p class="note">ติ๊กบิลที่ต้องการแล้วกด “อนุมัติ” ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ · บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้</p>
 </main><div id="toast"></div>
+<div id="pop" role="dialog" aria-modal="true"><div class="box"><div class="ic" id="pIc"></div><h3 id="pT"></h3><p id="pS"></p><button class="btn pri" id="pB" type="button">ปิด</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,6 +144,8 @@ const META={WAITING:['#FEF3C7','#92400E','#D97706'],APPROVED:['#DBEAFE','#1E40AF
 const ALLM=['#F1F5F9','#334155','#64748B'];
 const badge=(label,m)=>`<span class="badge" style="background:${m[0]};color:${m[1]}"><i style="background:${m[2]}"></i>${esc(label)}</span>`;
 let data=null, sel=new Set(), open=new Set(), batchId=null, st='WAITING';
+function showPop(ic,t,sub,btn){$('pIc').className='ic '+ic;$('pIc').textContent=ic==='run'?'':ic==='ok'?'\u2713':'!';$('pT').textContent=t;$('pS').textContent=sub||'';$('pB').style.display=btn?'inline-flex':'none';$('pop').style.display='flex'}
+$('pB').onclick=()=>{$('pop').style.display='none'};
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
 // ===== ตั้งค่า (แก้ 2 ค่านี้ให้ตรงกับระบบของบริษัท) =====
 const API_BASE='https://script.google.com/macros/s/AKfycbx_ZeMds3_PCgcgILqCKeKK5GaBh8JhBpkEONhr6cF_UJQ4jK4LX1WHfbj6rJGNb17T/exec';   // ลิงก์ Web app ของ Apps Script (ลงท้าย /exec)
@@ -232,8 +244,11 @@ $('clr').onclick=()=>{sel.clear();render()};$('q').oninput=()=>{if(data)render()
 $('reload').onclick=()=>loadBatches(batchId);$('batchSel').onchange=e=>{batchId=e.target.value;sel.clear();loadBatch()};
 async function act(kind){const docs=[...sel];if(!docs.length)return;
   const txt=kind==='approve'?`อนุมัติให้รัน ${docs.length} บิล ?`:`กำหนดให้ "ไม่รัน" ${docs.length} บิล ?`;if(!confirm(txt))return;
+  showPop('run','กำลังบันทึก...','กรุณารอสักครู่ อย่าปิดหน้านี้',false);
   try{const r=await rpc(kind,{batch_id:batchId,bill_keys:docs});
-   toast(`บันทึกแล้ว ${r.updated} บิล`);sel.clear();await loadBatch()}catch(e){toast('ผิดพลาด: '+e.message)}}
+   showPop('ok','บันทึกแล้ว',kind==='approve'?`อนุมัติ ${r.updated} บิลเรียบร้อย ระบบจะสร้างไฟล์ TXT ต่อโดยอัตโนมัติ ดูผลได้ที่คอลัมน์สถานะ`:`กำหนดให้ "ไม่รัน" ${r.updated} บิลเรียบร้อย`,true);
+   sel.clear();try{await loadBatch()}catch(e){toast('โหลดรายการใหม่ไม่สำเร็จ: '+e.message)}}
+  catch(e){showPop('warn','บันทึกไม่สำเร็จ','ผิดพลาด: '+e.message+' กรุณาลองใหม่อีกครั้ง',true)}}
 $('approve').onclick=()=>act('approve');$('reject').onclick=()=>act('reject');
 $('csv').onclick=()=>{if(!data)return;const H=['STOREID','STORE_CODE','BRANCHID','BRANCHNAME','CUSTID','COUNTERID','DOCNO','DOCNO2','TRANSDATE','SEQ','ITEMCODE','ITEM_BARCODE_IBC','PRICENOVAT','QTY','AMOUNT','CREDIT_DOC13_SDH','STATUS'];
   const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const rows=[H.join(',')];
