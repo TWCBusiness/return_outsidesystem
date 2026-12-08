@@ -170,9 +170,12 @@ $('logout').onclick=async()=>{try{await rpc('logout')}catch(e){}
   TOKEN='';try{sessionStorage.removeItem('lotus_token')}catch(e){};gate('ออกจากระบบแล้ว',true)};
 async function loadBatches(keep){
   const list=(await rpc('batches')).batches;const s=$('batchSel');s.innerHTML='';
-  list.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=`${b.run_date}  (${b.bills} บิล, รอเลือก ${b.waiting||0})`;s.appendChild(o)});
   if(!list.length){data=null;render();return}
-  batchId=keep&&list.some(b=>b.id==keep)?keep:list[0].id;s.value=batchId;await loadBatch()
+  const tot=list.reduce((a,b)=>a+b.bills,0),wt=list.reduce((a,b)=>a+(b.waiting||0),0);
+  const add=(v,txt)=>{const o=document.createElement('option');o.value=v;o.textContent=txt;s.appendChild(o)};
+  add('ALL',`ALL · ทุกวัน  (${tot} บิล, รอเลือก ${wt})`);
+  list.forEach(b=>add(b.id,`${b.run_date}  (${b.bills} บิล, รอเลือก ${b.waiting||0})`));
+  batchId=keep&&(keep==='ALL'||list.some(b=>b.id==keep))?keep:'ALL';s.value=batchId;await loadBatch()
 }
 async function loadBatch(){data=await rpc('batch',{batch_id:batchId});
   const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.bill_key));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
@@ -189,7 +192,7 @@ function renderDd(all){
 function render(){
   const tb=$('body'), all=data?data.bills:[];
   renderDd(all);
-  $('subtitle').textContent=data?`Select bills to process · ข้อมูลวันที่ ${data.batch.run_date}`:'Select bills to process';
+  $('subtitle').textContent=data?`Select bills to process · ${data.batch.run_date==='ALL'?'ข้อมูลทุกวัน':'ข้อมูลวันที่ '+data.batch.run_date}`:'Select bills to process';
   const cnt=s=>all.filter(b=>b.status===s).length;
   const sb=all.filter(b=>sel.has(b.bill_key));
   $('chips').innerHTML=[['ALL',all.length,'#64748B','#E2E8F0'],['WAITING',cnt('WAITING'),'#D97706','#FEF3C7'],['APPROVED / PROCESSING',cnt('APPROVED')+cnt('PROCESSING'),'#2563EB','#DBEAFE'],
