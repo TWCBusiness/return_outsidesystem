@@ -74,6 +74,7 @@ tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
 #gate .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;max-width:420px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
 #gate h2{margin:0 0 8px;font-size:18px}#gate p{color:var(--mut);margin:6px 0 16px}
 @media(max-width:700px){.top .in,main{padding-left:16px;padding-right:16px}}
+.nodoc{display:inline-block;padding:1px 8px;border-radius:999px;background:#F1F4F9;color:#6B7A90;font-size:12px;font-weight:500;border:1px solid #DCE4F2}
 </style></head><body>
 <div id="gate"><div class="box"><h2>LOTUS Return</h2><p id="gmsg">กำลังตรวจสอบการเข้าสู่ระบบ...</p>
 <button class="btn pri" id="gbtn" style="display:none">เข้าสู่ระบบผ่านเว็บหลัก</button></div></div>
@@ -174,7 +175,7 @@ async function loadBatches(keep){
   batchId=keep&&list.some(b=>b.id==keep)?keep:list[0].id;s.value=batchId;await loadBatch()
 }
 async function loadBatch(){data=await rpc('batch',{batch_id:batchId});
-  const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.credit_doc13));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
+  const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.bill_key));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
 function visible(){const q=$('q').value.trim().toLowerCase();
   return data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid].join(' ').toLowerCase().includes(q)))}
 const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
@@ -190,7 +191,7 @@ function render(){
   renderDd(all);
   $('subtitle').textContent=data?`Select bills to process · ข้อมูลวันที่ ${data.batch.run_date}`:'Select bills to process';
   const cnt=s=>all.filter(b=>b.status===s).length;
-  const sb=all.filter(b=>sel.has(b.credit_doc13));
+  const sb=all.filter(b=>sel.has(b.bill_key));
   $('chips').innerHTML=[['ALL',all.length,'#64748B','#E2E8F0'],['WAITING',cnt('WAITING'),'#D97706','#FEF3C7'],['APPROVED / PROCESSING',cnt('APPROVED')+cnt('PROCESSING'),'#2563EB','#DBEAFE'],
    ['DONE',cnt('DONE'),'#16A34A','#DCFCE7'],['FAILED',cnt('FAILED'),'#DC2626','#FEE2E2']]
    .map(([l,n,c,t])=>`<div class="kpi"><div class="l"><span class="d" style="background:${c};box-shadow:0 0 0 4px ${t}"></span>${l}</div><div class="v"><b>${fmt(n)}</b><span>บิล</span></div></div>`).join('');
@@ -198,12 +199,12 @@ function render(){
   const n=sel.size;$('approve').disabled=!n;$('reject').disabled=!n;$('apTxt').textContent=`อนุมัติ ${n} บิล`;
   if(!data){tb.innerHTML='<tr><td colspan="11" class="empty">ยังไม่มีข้อมูล รอ PY อัปโหลดข้อมูลรายวัน</td></tr>';$('shown').textContent='แสดง 0 จาก 0 บิล';$('hdrChk').checked=false;return}
   const v=visible();
-  tb.innerHTML=v.length?v.map(b=>{const k=esc(b.credit_doc13),can=SELECTABLE.includes(b.status),o=open.has(b.credit_doc13),m=META[b.status]||ALLM;
-   let h=`<tr class="bill ${sel.has(b.credit_doc13)?'sel':''}"><td>${can?`<input type="checkbox" data-k="${k}" aria-label="เลือกบิล ${k}" ${sel.has(b.credit_doc13)?'checked':''}>`:''}</td>
+  tb.innerHTML=v.length?v.map(b=>{const k=esc(b.bill_key),dc=b.credit_doc13?esc(b.credit_doc13):'<span class="nodoc">ยังไม่มีเลข</span>',can=SELECTABLE.includes(b.status),o=open.has(b.bill_key),m=META[b.status]||ALLM;
+   let h=`<tr class="bill ${sel.has(b.bill_key)?'sel':''}"><td>${can?`<input type="checkbox" data-k="${k}" aria-label="เลือกบิล ${k}" ${sel.has(b.bill_key)?'checked':''}>`:''}</td>
    <td><button type="button" class="tg ${o?'o':''}" data-t="${k}" aria-label="ดูรายการสินค้าของบิล ${k}">${CHEV}</button></td>
    <td><div class="b6">${esc(b.custid)}</div><div class="s2">${esc(b.counterid)}</div></td>
    <td><div class="b6">${esc(b.docno)}</div><div class="s2">${esc(b.docno2)}</div></td>
-   <td>${k}</td><td>${esc(b.transdate)}</td>
+   <td>${dc}</td><td>${esc(b.transdate)}</td>
    <td><div class="b6">${esc(b.branchname)}</div><div class="s2">${esc(b.branchid)} · ${esc(b.store_code)} · ${esc(b.storeid)}</div></td>
    <td class="n">${b.item_count}</td><td class="n">${fmt(b.qty)}</td><td class="amt b6">${fmt(b.amount,2)}</td>
    <td class="stc">${badge(b.status,m)}${b.result_msg?`<div class="msg">${esc(b.result_msg)}</div>`:''}</td></tr>`;
@@ -211,7 +212,7 @@ function render(){
      b.items.map(i=>`<tr><td>${esc(i.seq)}</td><td>${esc(i.itemcode)}</td><td>${esc(i.item_barcode_ibc)}</td><td class="n">${fmt(i.pricenovat,2)}</td><td class="n">${fmt(i.qty)}</td><td class="n">${fmt(i.amount,2)}</td></tr>`).join('')+`</tbody></table></div></td></tr>`;
    return h}).join(''):`<tr><td colspan="11" class="empty">ไม่พบรายการตามตัวกรอง${st?' · ลองเปลี่ยนสถานะเป็น ALL เพื่อดูทั้งหมด':''}</td></tr>`;
   $('shown').textContent=`แสดง ${fmt(v.length)} จาก ${fmt(all.length)} บิล`;
-  const vs=v.filter(b=>SELECTABLE.includes(b.status));$('hdrChk').checked=vs.length>0&&vs.every(b=>sel.has(b.credit_doc13));
+  const vs=v.filter(b=>SELECTABLE.includes(b.status));$('hdrChk').checked=vs.length>0&&vs.every(b=>sel.has(b.bill_key));
 }
 $('body').addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-k]');if(!t)return;
   if(t.dataset.t){const k=t.dataset.t;open.has(k)?open.delete(k):open.add(k);render()}
@@ -222,13 +223,13 @@ $('ddb').onclick=()=>ddToggle(!$('dd').classList.contains('open'));
 $('ddp').addEventListener('click',e=>{const o=e.target.closest('[data-st]');if(!o)return;st=o.dataset.st;ddToggle(false);render()});
 document.addEventListener('click',e=>{if(!e.target.closest('#dd'))ddToggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ddToggle(false)});
-$('hdrChk').onchange=e=>{visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>e.target.checked?sel.add(b.credit_doc13):sel.delete(b.credit_doc13));render()};
-$('selAll').onclick=()=>{if(!data)return;visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>sel.add(b.credit_doc13));render()};
+$('hdrChk').onchange=e=>{visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>e.target.checked?sel.add(b.bill_key):sel.delete(b.bill_key));render()};
+$('selAll').onclick=()=>{if(!data)return;visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>sel.add(b.bill_key));render()};
 $('clr').onclick=()=>{sel.clear();render()};$('q').oninput=()=>{if(data)render()};
 $('reload').onclick=()=>loadBatches(batchId);$('batchSel').onchange=e=>{batchId=e.target.value;sel.clear();loadBatch()};
 async function act(kind){const docs=[...sel];if(!docs.length)return;
   const txt=kind==='approve'?`อนุมัติให้รัน ${docs.length} บิล ?`:`กำหนดให้ "ไม่รัน" ${docs.length} บิล ?`;if(!confirm(txt))return;
-  try{const r=await rpc(kind,{batch_id:batchId,credit_docs:docs});
+  try{const r=await rpc(kind,{batch_id:batchId,bill_keys:docs});
    toast(`บันทึกแล้ว ${r.updated} บิล`);sel.clear();await loadBatch()}catch(e){toast('ผิดพลาด: '+e.message)}}
 $('approve').onclick=()=>act('approve');$('reject').onclick=()=>act('reject');
 $('csv').onclick=()=>{if(!data)return;const H=['STOREID','STORE_CODE','BRANCHID','BRANCHNAME','CUSTID','COUNTERID','DOCNO','DOCNO2','TRANSDATE','SEQ','ITEMCODE','ITEM_BARCODE_IBC','PRICENOVAT','QTY','AMOUNT','CREDIT_DOC13_SDH','STATUS'];
