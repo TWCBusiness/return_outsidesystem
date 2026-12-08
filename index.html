@@ -1,65 +1,145 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LOTUS Return - เลือกบิลเพื่อรัน</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#e2e5ec;--pri:#1f4e79;--ok:#1a7f4b;--warn:#b26a00;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--pri);color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-header h1{font-size:18px;margin:0;font-weight:600}header select,header button{padding:6px 10px;border-radius:6px;border:0;font:inherit}
-main{padding:16px 20px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}.chip b{display:block;font-size:18px}.chip span{color:var(--mut);font-size:12px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.bar input[type=search],.bar select{padding:7px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;min-width:200px}
-button.b{padding:7px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit}
-button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button.bad{color:var(--bad)}button:disabled{opacity:.45;cursor:not-allowed}
-.wrap{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:68vh}
-table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-thead th{position:sticky;top:0;background:#eef2f7;z-index:1;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
-td.n,th.n{text-align:right}tr.bill:hover{background:#fafbfd}tr.sel{background:#eaf3fb}
-.tg{cursor:pointer;color:var(--mut);user-select:none}.badge{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
-.WAITING{background:#e8eefc;color:#2f4fa8}.APPROVED{background:#fff3d6;color:var(--warn)}.PROCESSING{background:#fff3d6;color:var(--warn)}
-.DONE{background:#dff5e8;color:var(--ok)}.DUPLICATE{background:#eee;color:#555}.FAILED{background:#fde3e1;color:var(--bad)}.REJECTED{background:#eee;color:#777}
-tr.items td{background:#fafbfd;padding:0 10px 10px 48px}tr.items table{width:auto;font-size:13px}tr.items th{position:static;background:#f0f2f6}
-.msg{color:var(--mut);font-size:12px;white-space:normal;max-width:320px}#toast{position:fixed;right:20px;bottom:20px;background:#222;color:#fff;padding:10px 16px;border-radius:8px;display:none}
-.empty{padding:30px;text-align:center;color:var(--mut)}
-#gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9}
-#gate .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 30px;max-width:420px;text-align:center}
+:root{--bg:#F3F5F9;--ink:#0F172A;--mut:#55657A;--line:#E6EAF1;--navy:#0B1B3A;--pri:#4F46E5;--go:#15803D}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 'Noto Sans Thai','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+button,input,select{font-family:inherit}
+:focus-visible{outline:2px solid #6366F1;outline-offset:2px}
+.btn{cursor:pointer;border-radius:10px;font-size:14px;font-weight:500;height:40px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:1px solid #D5DCE8;background:#fff;color:var(--ink)}
+.btn:hover{background:#F1F5F9}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.go{background:var(--go);border-color:transparent;color:#fff;font-weight:600}.btn.go:hover{filter:brightness(.92)}
+.btn.bad{color:#B91C1C;border-color:#F3C5C5}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.pri{background:var(--pri);border-color:transparent;color:#fff;font-weight:600}
+option{color:#0F172A;background:#fff}
+/* header */
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1500px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:11px;background:var(--pri);display:flex;align-items:center;justify-content:center}
+.brand h1{margin:0;font-size:17px;font-weight:700;line-height:1.25}.brand small{display:block;font-size:12px;color:#A8B5CF}
+.user{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--pri);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.who small{display:block;font-size:11px;color:#A8B5CF;line-height:1.2}.who b{display:block;font-size:13px;line-height:1.2}
+/* layout */
+main{max-width:1500px;margin:0 auto;padding:28px 32px 48px;display:flex;flex-direction:column;gap:20px}
+.titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.titlebar h2{margin:0;font-size:24px;font-weight:700;line-height:1.3}.titlebar .sub{font-size:14px;color:var(--mut)}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tools label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kpi .l{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.kpi .d{width:10px;height:10px;border-radius:50%}
+.kpi .v{margin-top:8px;display:flex;align-items:baseline;gap:6px}.kpi .v b{font-size:32px;font-weight:700;line-height:1.15}.kpi .v span{font-size:13px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04)}
+.bar{padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.search{flex:1 1 280px;max-width:420px;display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border:1px solid #D5DCE8;border-radius:10px;background:#fff}
+.search input{border:0;outline:0;flex:1;min-width:0;font-size:14px;background:transparent}.sp{flex:1}
+/* status dropdown */
+.dd{position:relative}.ddb{cursor:pointer;height:40px;padding:0 12px 0 14px;display:inline-flex;align-items:center;gap:10px;border:1px solid #D5DCE8;border-radius:10px;background:#fff;font-size:13px;color:var(--mut)}
+.ddp{display:none;position:absolute;top:46px;left:0;z-index:21;min-width:270px;background:#fff;border:1px solid #D5DCE8;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:6px;flex-direction:column;gap:2px}
+.dd.open .ddp{display:flex}
+.opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:#fff;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--ink)}
+.opt:hover,.opt.on{background:#F1F5FB}.opt .c{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}.badge i{width:6px;height:6px;border-radius:50%;display:inline-block}
+/* summary */
+.sum{padding:12px 20px;background:#ECFDF3;border-top:1px solid #BBF7D0;border-bottom:1px solid #BBF7D0;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.sum .k{font-size:12px;color:var(--mut)}.sum .n{font-size:18px;font-weight:700}.sum .n em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}
+/* table */
+.wrap{overflow:auto;max-height:66vh}
+table{border-collapse:collapse;width:100%;min-width:1280px}
+thead th{position:sticky;top:0;z-index:2;background:#DCE4F2;border-bottom:2px solid #B8C4DA;padding:14px 16px;text-align:left;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;vertical-align:bottom}
+thead th small{display:block;font-size:11px;font-weight:500;color:#3B4A60;letter-spacing:.03em}
+td{padding:14px 16px;border-top:1px solid #EAEEF4;vertical-align:middle;white-space:nowrap}
+td.n,th.n{text-align:right}td.amt,th.amt{text-align:right;padding-right:28px}td.stc,th.stc{padding-left:28px}
+tr.bill:hover td{box-shadow:inset 0 0 0 999px rgba(30,64,175,.05)}
+tr.sel td{background:#E0F0FF}
+.s2{font-size:12px;color:var(--mut)}.b6{font-weight:600}
+.tg{width:28px;height:28px;border:0;background:transparent;cursor:pointer;color:var(--mut);border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+.tg svg{transition:transform .12s}.tg.o svg{transform:rotate(90deg)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri)}
+.msg{color:#B91C1C;font-size:11px;white-space:normal;max-width:220px;margin-top:4px}
+tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
+.panel{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:920px}
+.panel .ph{padding:10px 16px;font-size:13px;font-weight:600;color:#334155;border-bottom:1px solid var(--line)}.panel .ph span{font-weight:400;color:var(--mut)}
+.panel table{min-width:0;font-size:13px}.panel th{position:static;background:#F8FAFC;border-bottom:1px solid var(--line);padding:8px 16px;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.03em}
+.panel td{background:#fff;padding:9px 16px;border-top:1px solid #EDF1F6}
+.foot{padding:12px 20px;border-top:1px solid #EAEEF4;background:#F8FAFC;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.empty{padding:56px 16px;text-align:center;color:var(--mut)}
+.note{margin:0;font-size:13px;color:var(--mut)}
+#toast{position:fixed;right:20px;bottom:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:30}
+#gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:40}
+#gate .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;max-width:420px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
 #gate h2{margin:0 0 8px;font-size:18px}#gate p{color:var(--mut);margin:6px 0 16px}
-#who{font-size:13px;opacity:.9}
+@media(max-width:700px){.top .in,main{padding-left:16px;padding-right:16px}}
 </style></head><body>
 <div id="gate"><div class="box"><h2>LOTUS Return</h2><p id="gmsg">กำลังตรวจสอบการเข้าสู่ระบบ...</p>
-<button class="b pri" id="gbtn" style="display:none">เข้าสู่ระบบผ่านเว็บหลัก</button></div></div>
-<header><h1>LOTUS Return — เลือกบิลที่ต้องการรัน</h1>
-<label>วันที่ข้อมูล <select id="batchSel"></select></label><button id="reload" class="b">รีเฟรช</button><span id="who"></span><button id="logout" class="b">ออกจากระบบ</button></header>
+<button class="btn pri" id="gbtn" style="display:none">เข้าสู่ระบบผ่านเว็บหลัก</button></div></div>
+
+<header class="top"><div class="in">
+ <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+  <div><h1>LOTUS Return</h1><small>ระบบอนุมัติไฟล์รับคืน · Return Approval</small></div></div>
+ <div class="user"><div class="who"><div class="av" id="av">--</div><div><small>EmpID</small><b id="who">-</b></div></div>
+  <button id="logout" class="btn ghost" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>ออกจากระบบ</button></div>
+</div></header>
+
 <main>
-<div class="chips" id="chips"></div>
-<div class="bar">
- <input type="search" id="q" placeholder="ค้นหา CUSTID / DOCNO / CREDIT_DOC13 / สาขา ...">
- <select id="st"><option value="">ทุกสถานะ</option><option value="WAITING">รอเลือก (WAITING)</option><option value="APPROVED">อนุมัติแล้ว</option>
-  <option value="PROCESSING">กำลังรัน</option><option value="DONE">เสร็จ</option><option value="FAILED">ล้มเหลว</option><option value="DUPLICATE">เคยรันแล้ว</option><option value="REJECTED">ไม่รัน</option></select>
- <button class="b" id="selAll">เลือกทั้งหมด (ที่แสดง)</button><button class="b" id="clr">ล้างที่เลือก</button>
- <button class="b pri" id="approve" disabled>อนุมัติ 0 บิล</button><button class="b bad" id="reject" disabled>ไม่รัน</button>
- <button class="b" id="csv">ดาวน์โหลด CSV</button>
-</div>
-<div class="wrap"><table id="tbl"><thead><tr>
-<th><input type="checkbox" id="hdrChk" title="เลือก/ไม่เลือกทั้งหมดที่แสดง"></th><th></th><th>CUSTID</th><th>DOCNO</th><th>DOCNO2</th><th>CREDIT_DOC13_SDH</th><th>TRANSDATE</th>
-<th>STOREID</th><th>STORE_CODE</th><th>BRANCHID</th><th>BRANCHNAME</th><th>COUNTERID</th><th class="n">รายการ</th><th class="n">QTY</th><th class="n">AMOUNT</th><th>สถานะ</th>
-</tr></thead><tbody id="body"></tbody></table></div>
-<p style="color:var(--mut);font-size:12px">ติ๊กบิลที่ต้องการแล้วกด "อนุมัติ" ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ • บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้ • คลิก ▸ เพื่อดูรายการสินค้า</p>
+ <div class="titlebar">
+  <div><h2>เลือกบิลที่ต้องการรัน</h2><div class="sub" id="subtitle">Select bills to process</div></div>
+  <div class="tools"><label>วันที่ข้อมูล <select id="batchSel" class="btn" style="padding:0 12px"></select></label>
+   <button id="reload" class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>รีเฟรช</button></div>
+ </div>
+ <section class="kpis" id="chips" aria-label="สรุปสถานะ"></section>
+ <section class="card">
+  <div class="bar">
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55657A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="q" placeholder="ค้นหา ลูกค้า / DOCNO / สาขา / เลขที่บิล" aria-label="ค้นหาบิล"></label>
+   <div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="กรองตามสถานะ">สถานะ · Status <span id="ddcur"></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="ddp" id="ddp"></div></div>
+   <button class="btn" id="selAll" type="button">เลือกทั้งหมด</button><button class="btn" id="clr" type="button">ล้างที่เลือก</button>
+   <div class="sp"></div>
+   <button class="btn" id="csv" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>ดาวน์โหลด CSV</button>
+  </div>
+  <div class="sum">
+   <div><div class="k">เลือกแล้ว · Selected</div><div class="n"><span id="selCount">0</span> <em>บิล</em></div></div>
+   <div><div class="k">จำนวนชิ้น · QTY</div><div class="n" id="selQty">0</div></div>
+   <div><div class="k">จำนวนเงิน · AMOUNT</div><div class="n" id="selAmt">0.00</div></div>
+   <div class="sp"></div>
+   <button class="btn bad" id="reject" type="button" disabled>ไม่รัน</button>
+   <button class="btn go" id="approve" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="apTxt">อนุมัติ 0 บิล</span></button>
+  </div>
+  <div class="wrap"><table id="tbl"><thead><tr>
+   <th><input type="checkbox" id="hdrChk" aria-label="เลือก/ไม่เลือกทั้งหมดที่แสดง"></th><th></th>
+   <th>ลูกค้า<small>CUSTID · COUNTERID</small></th><th>เอกสาร<small>DOCNO · DOCNO2</small></th>
+   <th>เลขที่บิล<small>CREDIT_DOC13_SDH</small></th><th>วันที่บิล<small>TRANSDATE</small></th>
+   <th>สาขา<small>BRANCHNAME · BRANCHID · STORE_CODE · STOREID</small></th>
+   <th class="n">รายการ<small>SKU</small></th><th class="n">จำนวนชิ้น<small>QTY</small></th><th class="amt">จำนวนเงิน<small>AMOUNT</small></th><th class="stc">สถานะ<small>STATUS</small></th>
+  </tr></thead><tbody id="body"></tbody></table></div>
+  <div class="foot"><div id="shown">-</div><div>กดลูกศรหน้าบิลเพื่อดูรายการสินค้า (SKU)</div></div>
+ </section>
+ <p class="note">ติ๊กบิลที่ต้องการแล้วกด “อนุมัติ” ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ · บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้</p>
 </main><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const SELECTABLE=['WAITING','FAILED'];
-let data=null, sel=new Set(), open=new Set(), batchId=null;
+// สีสถานะ: [พื้นป้าย, ตัวอักษร, จุด]
+const META={WAITING:['#FEF3C7','#92400E','#D97706'],APPROVED:['#DBEAFE','#1E40AF','#2563EB'],PROCESSING:['#E0E7FF','#3730A3','#6366F1'],
+ DONE:['#DCFCE7','#166534','#16A34A'],FAILED:['#FEE2E2','#991B1B','#DC2626'],DUPLICATE:['#F3E8FF','#6B21A8','#A855F7'],REJECTED:['#F1F5F9','#475569','#94A3B8']};
+const ALLM=['#F1F5F9','#334155','#64748B'];
+const badge=(label,m)=>`<span class="badge" style="background:${m[0]};color:${m[1]}"><i style="background:${m[2]}"></i>${esc(label)}</span>`;
+let data=null, sel=new Set(), open=new Set(), batchId=null, st='WAITING';
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
 // ===== ตั้งค่า (แก้ 2 ค่านี้ให้ตรงกับระบบของบริษัท) =====
 const API_BASE='https://script.google.com/macros/s/AKfycbx_ZeMds3_PCgcgILqCKeKK5GaBh8JhBpkEONhr6cF_UJQ4jK4LX1WHfbj6rJGNb17T/exec';   // ลิงก์ Web app ของ Apps Script (ลงท้าย /exec)
 const MAIN_LOGIN_URL='https://twcapp.wacoal.co.th/PerformanceByStore/Login_v2.aspx';  // หน้าล็อกอินของเว็บหลัก (ตรวจ AD แล้วพากลับมาที่หน้านี้)
 // =====================================================
 let TOKEN='';try{TOKEN=sessionStorage.getItem('lotus_token')||''}catch(e){}
-function gate(msg,btn){$('gmsg').textContent=msg;$('gbtn').style.display=btn?'inline-block':'none';$('gate').style.display='flex'}
+function gate(msg,btn){$('gmsg').textContent=msg;$('gbtn').style.display=btn?'inline-flex':'none';$('gate').style.display='flex'}
 $('gbtn').onclick=()=>{location.href=MAIN_LOGIN_URL};
 // เรียก Apps Script: ส่ง POST แบบ text/plain (ไม่ทำให้เกิด CORS preflight) token อยู่ในเนื้อข้อความ
 async function rpc(action,data,noauth){
@@ -82,7 +162,7 @@ async function startup(){
       else gate('การเข้าสู่ระบบไม่สำเร็จหรือหมดอายุ หรือบัญชีนี้ไม่มีสิทธิ์ใช้งาน กรุณาเข้าสู่ระบบผ่านเว็บหลักอีกครั้ง',true);return}
   }
   if(!TOKEN){gate('กรุณาเข้าสู่ระบบผ่านเว็บหลัก',true);return}
-  try{const me=await rpc('me');$('who').textContent='EmpID: '+me.empid;$('gate').style.display='none';await loadBatches()}
+  try{const me=await rpc('me');$('who').textContent=me.empid;$('av').textContent=String(me.empid).slice(0,2).toUpperCase();$('gate').style.display='none';await loadBatches()}
   catch(e){if(e.message.startsWith('429'))gate('ส่งคำขอถี่เกินไป กรุณารอ 1 นาทีแล้วรีเฟรชหน้า',false);else if(e.message!=='401')gate('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: '+e.message,false)}
 }
 $('logout').onclick=async()=>{try{await rpc('logout')}catch(e){}
@@ -95,33 +175,56 @@ async function loadBatches(keep){
 }
 async function loadBatch(){data=await rpc('batch',{batch_id:batchId});
   const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.credit_doc13));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
-function visible(){const q=$('q').value.trim().toLowerCase(),st=$('st').value;
+function visible(){const q=$('q').value.trim().toLowerCase();
   return data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid].join(' ').toLowerCase().includes(q)))}
+const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+function renderDd(all){
+  const cnt=s=>all.filter(b=>b.status===s).length;
+  const defs=[['','ALL',ALLM,all.length]].concat(Object.keys(META).map(k=>[k,k,META[k],cnt(k)]));
+  const cur=defs.find(d=>d[0]===st)||defs[0];
+  $('ddcur').innerHTML=badge(cur[1],cur[2]);
+  $('ddp').innerHTML=defs.map(d=>`<button type="button" class="opt ${d[0]===st?'on':''}" data-st="${d[0]}">${badge(d[1],d[2])}<span class="c">${fmt(d[3])}${d[0]===st?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':''}</span></button>`).join('');
+}
 function render(){
-  const tb=$('body');if(!data){tb.innerHTML='<tr><td colspan="16" class="empty">ยังไม่มีข้อมูล รอ PY อัปโหลดข้อมูลรายวัน</td></tr>';$('chips').innerHTML='';return}
-  const v=visible(),all=data.bills,cnt=s=>all.filter(b=>b.status===s).length;
+  const tb=$('body'), all=data?data.bills:[];
+  renderDd(all);
+  $('subtitle').textContent=data?`Select bills to process · ข้อมูลวันที่ ${data.batch.run_date}`:'Select bills to process';
+  const cnt=s=>all.filter(b=>b.status===s).length;
   const sb=all.filter(b=>sel.has(b.credit_doc13));
-  $('chips').innerHTML=[['ทั้งหมด',all.length],['รอเลือก',cnt('WAITING')],['อนุมัติ/กำลังรัน',cnt('APPROVED')+cnt('PROCESSING')],['เสร็จ',cnt('DONE')],['ล้มเหลว',cnt('FAILED')],
-   ['เลือกอยู่ (บิล)',sb.length],['QTY ที่เลือก',fmt(sb.reduce((a,b)=>a+b.qty,0))],['AMOUNT ที่เลือก',fmt(sb.reduce((a,b)=>a+b.amount,0),2)]]
-   .map(([l,n])=>`<div class="chip"><b>${n}</b><span>${l}</span></div>`).join('');
-  tb.innerHTML=v.length?v.map(b=>{const k=esc(b.credit_doc13),can=SELECTABLE.includes(b.status),o=open.has(b.credit_doc13);
-   let h=`<tr class="bill ${sel.has(b.credit_doc13)?'sel':''}"><td>${can?`<input type="checkbox" data-k="${k}" ${sel.has(b.credit_doc13)?'checked':''}>`:''}</td>
-   <td class="tg" data-t="${k}">${o?'▾':'▸'}</td><td>${esc(b.custid)}</td><td>${esc(b.docno)}</td><td>${esc(b.docno2)}</td><td>${k}</td><td>${esc(b.transdate)}</td>
-   <td>${esc(b.storeid)}</td><td>${esc(b.store_code)}</td><td>${esc(b.branchid)}</td><td>${esc(b.branchname)}</td><td>${esc(b.counterid)}</td>
-   <td class="n">${b.item_count}</td><td class="n">${fmt(b.qty)}</td><td class="n">${fmt(b.amount,2)}</td>
-   <td><span class="badge ${esc(b.status)}">${esc(b.status)}</span>${b.result_msg?`<div class="msg">${esc(b.result_msg)}</div>`:''}</td></tr>`;
-   if(o)h+=`<tr class="items"><td colspan="16"><table><thead><tr><th>SEQ</th><th>ITEMCODE</th><th>ITEM_BARCODE_IBC</th><th class="n">PRICENOVAT</th><th class="n">QTY</th><th class="n">AMOUNT</th></tr></thead><tbody>`+
-     b.items.map(i=>`<tr><td>${esc(i.seq)}</td><td>${esc(i.itemcode)}</td><td>${esc(i.item_barcode_ibc)}</td><td class="n">${fmt(i.pricenovat,2)}</td><td class="n">${fmt(i.qty)}</td><td class="n">${fmt(i.amount,2)}</td></tr>`).join('')+`</tbody></table></td></tr>`;
-   return h}).join(''):'<tr><td colspan="16" class="empty">ไม่พบรายการตามตัวกรอง</td></tr>';
-  const n=sel.size;$('approve').disabled=!n;$('reject').disabled=!n;$('approve').textContent=`อนุมัติ ${n} บิล`;
+  $('chips').innerHTML=[['ALL',all.length,'#64748B','#E2E8F0'],['WAITING',cnt('WAITING'),'#D97706','#FEF3C7'],['APPROVED / PROCESSING',cnt('APPROVED')+cnt('PROCESSING'),'#2563EB','#DBEAFE'],
+   ['DONE',cnt('DONE'),'#16A34A','#DCFCE7'],['FAILED',cnt('FAILED'),'#DC2626','#FEE2E2']]
+   .map(([l,n,c,t])=>`<div class="kpi"><div class="l"><span class="d" style="background:${c};box-shadow:0 0 0 4px ${t}"></span>${l}</div><div class="v"><b>${fmt(n)}</b><span>บิล</span></div></div>`).join('');
+  $('selCount').textContent=fmt(sb.length);$('selQty').textContent=fmt(sb.reduce((a,b)=>a+b.qty,0));$('selAmt').textContent=fmt(sb.reduce((a,b)=>a+b.amount,0),2);
+  const n=sel.size;$('approve').disabled=!n;$('reject').disabled=!n;$('apTxt').textContent=`อนุมัติ ${n} บิล`;
+  if(!data){tb.innerHTML='<tr><td colspan="11" class="empty">ยังไม่มีข้อมูล รอ PY อัปโหลดข้อมูลรายวัน</td></tr>';$('shown').textContent='แสดง 0 จาก 0 บิล';$('hdrChk').checked=false;return}
+  const v=visible();
+  tb.innerHTML=v.length?v.map(b=>{const k=esc(b.credit_doc13),can=SELECTABLE.includes(b.status),o=open.has(b.credit_doc13),m=META[b.status]||ALLM;
+   let h=`<tr class="bill ${sel.has(b.credit_doc13)?'sel':''}"><td>${can?`<input type="checkbox" data-k="${k}" aria-label="เลือกบิล ${k}" ${sel.has(b.credit_doc13)?'checked':''}>`:''}</td>
+   <td><button type="button" class="tg ${o?'o':''}" data-t="${k}" aria-label="ดูรายการสินค้าของบิล ${k}">${CHEV}</button></td>
+   <td><div class="b6">${esc(b.custid)}</div><div class="s2">${esc(b.counterid)}</div></td>
+   <td><div class="b6">${esc(b.docno)}</div><div class="s2">${esc(b.docno2)}</div></td>
+   <td>${k}</td><td>${esc(b.transdate)}</td>
+   <td><div class="b6">${esc(b.branchname)}</div><div class="s2">${esc(b.branchid)} · ${esc(b.store_code)} · ${esc(b.storeid)}</div></td>
+   <td class="n">${b.item_count}</td><td class="n">${fmt(b.qty)}</td><td class="amt b6">${fmt(b.amount,2)}</td>
+   <td class="stc">${badge(b.status,m)}${b.result_msg?`<div class="msg">${esc(b.result_msg)}</div>`:''}</td></tr>`;
+   if(o)h+=`<tr class="items"><td colspan="11"><div class="panel"><div class="ph">รายการสินค้า · SKU <span>${b.item_count} รายการ</span></div><table><thead><tr><th>SEQ</th><th>ITEMCODE</th><th>ITEM_BARCODE_IBC</th><th class="n">PRICENOVAT</th><th class="n">QTY</th><th class="n">AMOUNT</th></tr></thead><tbody>`+
+     b.items.map(i=>`<tr><td>${esc(i.seq)}</td><td>${esc(i.itemcode)}</td><td>${esc(i.item_barcode_ibc)}</td><td class="n">${fmt(i.pricenovat,2)}</td><td class="n">${fmt(i.qty)}</td><td class="n">${fmt(i.amount,2)}</td></tr>`).join('')+`</tbody></table></div></td></tr>`;
+   return h}).join(''):`<tr><td colspan="11" class="empty">ไม่พบรายการตามตัวกรอง${st?' · ลองเปลี่ยนสถานะเป็น ALL เพื่อดูทั้งหมด':''}</td></tr>`;
+  $('shown').textContent=`แสดง ${fmt(v.length)} จาก ${fmt(all.length)} บิล`;
   const vs=v.filter(b=>SELECTABLE.includes(b.status));$('hdrChk').checked=vs.length>0&&vs.every(b=>sel.has(b.credit_doc13));
 }
-$('body').addEventListener('click',e=>{const t=e.target;
+$('body').addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-k]');if(!t)return;
   if(t.dataset.t){const k=t.dataset.t;open.has(k)?open.delete(k):open.add(k);render()}
   else if(t.dataset.k){t.checked?sel.add(t.dataset.k):sel.delete(t.dataset.k);render()}});
+// ตัวกรองสถานะ (dropdown สี)
+function ddToggle(on){$('dd').classList.toggle('open',on);$('ddb').setAttribute('aria-expanded',on?'true':'false')}
+$('ddb').onclick=()=>ddToggle(!$('dd').classList.contains('open'));
+$('ddp').addEventListener('click',e=>{const o=e.target.closest('[data-st]');if(!o)return;st=o.dataset.st;ddToggle(false);render()});
+document.addEventListener('click',e=>{if(!e.target.closest('#dd'))ddToggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ddToggle(false)});
 $('hdrChk').onchange=e=>{visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>e.target.checked?sel.add(b.credit_doc13):sel.delete(b.credit_doc13));render()};
-$('selAll').onclick=()=>{visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>sel.add(b.credit_doc13));render()};
-$('clr').onclick=()=>{sel.clear();render()};$('q').oninput=render;$('st').onchange=render;
+$('selAll').onclick=()=>{if(!data)return;visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>sel.add(b.credit_doc13));render()};
+$('clr').onclick=()=>{sel.clear();render()};$('q').oninput=()=>{if(data)render()};
 $('reload').onclick=()=>loadBatches(batchId);$('batchSel').onchange=e=>{batchId=e.target.value;sel.clear();loadBatch()};
 async function act(kind){const docs=[...sel];if(!docs.length)return;
   const txt=kind==='approve'?`อนุมัติให้รัน ${docs.length} บิล ?`:`กำหนดให้ "ไม่รัน" ${docs.length} บิล ?`;if(!confirm(txt))return;
@@ -132,5 +235,5 @@ $('csv').onclick=()=>{if(!data)return;const H=['STOREID','STORE_CODE','BRANCHID'
   const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const rows=[H.join(',')];
   visible().forEach(b=>b.items.forEach(i=>rows.push([b.storeid,b.store_code,b.branchid,b.branchname,b.custid,b.counterid,b.docno,b.docno2,b.transdate,i.seq,i.itemcode,i.item_barcode_ibc,i.pricenovat,i.qty,i.amount,b.credit_doc13,b.status].map(q).join(','))));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='lotus_return_'+data.batch.run_date+'.csv';a.click()};
-startup();
+render();startup();
 </script></body></html>
