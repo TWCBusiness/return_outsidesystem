@@ -81,7 +81,8 @@ th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
 #pop .ic.run{border:5px solid #E0E7FF;border-top-color:var(--pri);animation:sp 1s linear infinite}
 #pop .ic.ok{background:#DCFCE7;color:var(--go)}#pop .ic.warn{background:#FEF3C7;color:#B45309}
 #pop h3{margin:0 0 4px;font-size:18px}#pop p{margin:0;color:var(--mut);font-size:13px;word-break:break-word}
-#pop .btn{margin-top:18px;min-width:110px;justify-content:center}
+#pop .btns{display:flex;gap:10px;justify-content:center;margin-top:18px}#pop .btn{min-width:110px;justify-content:center}
+#pop .tm{margin-top:10px;font-size:12px;color:#8896AD}
 @keyframes sp{to{transform:rotate(360deg)}}
 #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:40}
 #gate .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;max-width:420px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.08)}
@@ -136,7 +137,7 @@ th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
  </section>
  <p class="note">ติ๊กบิลที่ต้องการแล้วกด “อนุมัติ” ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ · บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้</p>
 </main><div id="toast"></div>
-<div id="pop" role="dialog" aria-modal="true"><div class="box"><div class="ic" id="pIc"></div><h3 id="pT"></h3><p id="pS"></p><button class="btn pri" id="pB" type="button">ปิด</button></div></div>
+<div id="pop" role="dialog" aria-modal="true"><div class="box"><div class="ic" id="pIc"></div><h3 id="pT"></h3><p id="pS"></p><div class="tm" id="pTm"></div><div class="btns"><button class="btn" id="pC" type="button" style="display:none">ยกเลิก</button><button class="btn pri" id="pB" type="button">ปิด</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -148,8 +149,21 @@ const META={WAITING:['#FEF3C7','#92400E','#D97706'],APPROVED:['#DBEAFE','#1E40AF
 const ALLM=['#F1F5F9','#334155','#64748B'];
 const badge=(label,m)=>`<span class="badge" style="background:${m[0]};color:${m[1]}"><i style="background:${m[2]}"></i>${esc(label)}</span>`;
 let data=null, sel=new Set(), open=new Set(), batchId=null, st='WAITING';
-function showPop(ic,t,sub,btn){$('pIc').className='ic '+ic;$('pIc').textContent=ic==='run'?'':ic==='ok'?'\u2713':'!';$('pT').textContent=t;$('pS').textContent=sub||'';$('pB').style.display=btn?'inline-flex':'none';$('pop').style.display='flex'}
-$('pB').onclick=()=>{$('pop').style.display='none'};
+function showPop(ic,t,sub,btn){$('pIc').className='ic '+ic;$('pIc').textContent=ic==='run'?'':ic==='ok'?'\u2713':'!';$('pT').textContent=t;$('pS').textContent=sub||'';$('pB').style.display=btn?'inline-flex':'none';$('pB').textContent='ปิด';$('pTm').style.display='none';$('pC').style.display='none';retryFn=null;$('pop').style.display='flex'}
+let retryFn=null;
+$('pB').onclick=()=>{$('pop').style.display='none';if(retryFn){const f=retryFn;retryFn=null;f()}};
+$('pC').onclick=()=>{seq++;clearInterval(tick);$('pop').style.display='none'};
+/* popup ตอนโหลดข้อมูล: <10 วิ กำลังโหลด / 10-30 วิ ช้ากว่าปกติ / >30 วิ หมดเวลา (ผลที่ตามมาทีหลังยังอัปเดตหน้าให้) */
+let T0=0,tick=null,seq=0;
+function loadPaint(){const t=Math.floor((Date.now()-T0)/1000);
+  if(t>=30){clearInterval(tick);showPop('warn','ใช้เวลานานเกินไป','ยังไม่ได้รับข้อมูลจากเซิร์ฟเวอร์ ลองใหม่อีกครั้ง',true);$('pB').textContent='ลองใหม่';retryFn=()=>withLoad(lastFn);return}
+  showPop('run',t<10?'กำลังโหลดข้อมูล...':'โหลดนานกว่าปกติ',t<10?'กรุณารอสักครู่':'เซิร์ฟเวอร์ (Apps Script) ตอบช้า ระบบยังทำงานอยู่ กรุณารอ',false);
+  $('pTm').textContent=`ผ่านไป ${t} วินาที`;$('pTm').style.display='block';$('pC').style.display='inline-flex'}
+let lastFn=null;
+async function withLoad(fn){lastFn=fn;const id=++seq;clearInterval(tick);T0=Date.now();loadPaint();tick=setInterval(loadPaint,1000);
+  try{await fn();if(id!==seq)return;clearInterval(tick);$('pop').style.display='none';toast(`โหลดแล้ว ${data?data.bills.length:0} บิล`)}
+  catch(e){if(id!==seq)return;clearInterval(tick);if(e.message==='401'){$('pop').style.display='none';return}
+   showPop('warn','โหลดข้อมูลไม่สำเร็จ','ผิดพลาด: '+e.message,true);$('pB').textContent='ลองใหม่';retryFn=()=>withLoad(fn)}}
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
 // ===== ตั้งค่า (แก้ 2 ค่านี้ให้ตรงกับระบบของบริษัท) =====
 const API_BASE='https://script.google.com/macros/s/AKfycbx_ZeMds3_PCgcgILqCKeKK5GaBh8JhBpkEONhr6cF_UJQ4jK4LX1WHfbj6rJGNb17T/exec';   // ลิงก์ Web app ของ Apps Script (ลงท้าย /exec)
@@ -179,7 +193,7 @@ async function startup(){
       else gate('การเข้าสู่ระบบไม่สำเร็จหรือหมดอายุ หรือบัญชีนี้ไม่มีสิทธิ์ใช้งาน กรุณาเข้าสู่ระบบผ่านเว็บหลักอีกครั้ง',true);return}
   }
   if(!TOKEN){gate('กรุณาเข้าสู่ระบบผ่านเว็บหลัก',true);return}
-  try{const me=await rpc('me');$('who').textContent=me.empid;$('av').textContent=String(me.empid).slice(0,2).toUpperCase();$('gate').style.display='none';await loadBatches()}
+  try{const me=await rpc('me');$('who').textContent=me.empid;$('av').textContent=String(me.empid).slice(0,2).toUpperCase();$('gate').style.display='none';await withLoad(()=>loadBatches())}
   catch(e){if(e.message.startsWith('429'))gate('ส่งคำขอถี่เกินไป กรุณารอ 1 นาทีแล้วรีเฟรชหน้า',false);else if(e.message!=='401')gate('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้: '+e.message,false)}
 }
 $('logout').onclick=async()=>{try{await rpc('logout')}catch(e){}
@@ -255,7 +269,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')ddToggle(false)});
 $('hdrChk').onchange=e=>{visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>e.target.checked?sel.add(b.bill_key):sel.delete(b.bill_key));render()};
 $('selAll').onclick=()=>{if(!data)return;visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>sel.add(b.bill_key));render()};
 $('clr').onclick=()=>{sel.clear();render()};$('q').oninput=()=>{if(data)render()};
-$('reload').onclick=()=>loadBatches(batchId);$('batchSel').onchange=e=>{batchId=e.target.value;sel.clear();loadBatch()};
+$('reload').onclick=()=>withLoad(()=>loadBatches(batchId));$('batchSel').onchange=e=>{batchId=e.target.value;sel.clear();withLoad(loadBatch)};
 async function act(kind){const docs=[...sel];if(!docs.length)return;
   const txt=kind==='approve'?`อนุมัติให้รัน ${docs.length} บิล ?`:`กำหนดให้ "ไม่รัน" ${docs.length} บิล ?`;if(!confirm(txt))return;
   showPop('run','กำลังบันทึก...','กรุณารอสักครู่ อย่าปิดหน้านี้',false);
