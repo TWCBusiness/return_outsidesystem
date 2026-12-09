@@ -70,6 +70,10 @@ tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
 .empty{padding:56px 16px;text-align:center;color:var(--mut)}
 .note{margin:0;font-size:13px;color:var(--mut)}
 #toast{position:fixed;right:20px;bottom:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:30}
+/* sort หัวตาราง */
+th.s{cursor:pointer;user-select:none}th.s:hover{background:#D0DAEC}
+th.s .ar{display:inline-block;margin-left:6px;font-size:10px;color:#8896AD;letter-spacing:-2px;vertical-align:middle}
+th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
 /* popup ผลการบันทึก */
 #pop{position:fixed;inset:0;background:rgba(11,27,58,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
 #pop .box{background:#fff;border-radius:16px;padding:28px 28px 22px;width:min(380px,100%);text-align:center;box-shadow:0 20px 50px rgba(11,27,58,.35)}
@@ -123,10 +127,10 @@ tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
   </div>
   <div class="wrap"><table id="tbl"><thead><tr>
    <th><input type="checkbox" id="hdrChk" aria-label="เลือก/ไม่เลือกทั้งหมดที่แสดง"></th><th></th>
-   <th>ลูกค้า<small>CUSTID · COUNTERID</small></th><th>เอกสาร<small>DOCNO · DOCNO2</small></th>
-   <th>เลขที่บิล<small>CREDIT_DOC13_SDH</small></th><th>วันที่บิล<small>TRANSDATE</small></th>
-   <th>สาขา<small>BRANCHNAME · BRANCHID · STORE_CODE · STOREID</small></th>
-   <th class="n">รายการ<small>SKU</small></th><th class="n">จำนวนชิ้น<small>QTY</small></th><th class="amt">จำนวนเงิน<small>AMOUNT</small></th><th class="stc">สถานะ<small>STATUS</small></th>
+   <th class="s" data-i="0" tabindex="0" role="button">ลูกค้า<span class="ar"></span><small>CUSTID · COUNTERID</small></th><th class="s" data-i="1" tabindex="0" role="button">เอกสาร<span class="ar"></span><small>DOCNO · DOCNO2</small></th>
+   <th class="s" data-i="2" tabindex="0" role="button">เลขที่บิล<span class="ar"></span><small>CREDIT_DOC13_SDH</small></th><th class="s" data-i="3" tabindex="0" role="button">วันที่บิล<span class="ar"></span><small>TRANSDATE</small></th>
+   <th class="s" data-i="4" tabindex="0" role="button">สาขา<span class="ar"></span><small>BRANCHNAME · BRANCHID · STORE_CODE · STOREID</small></th>
+   <th class="n s" data-i="5" tabindex="0" role="button">รายการ<span class="ar"></span><small>SKU</small></th><th class="n s" data-i="6" tabindex="0" role="button">จำนวนชิ้น<span class="ar"></span><small>QTY</small></th><th class="amt s" data-i="7" tabindex="0" role="button">จำนวนเงิน<span class="ar"></span><small>AMOUNT</small></th><th class="stc s" data-i="8" tabindex="0" role="button">สถานะ<span class="ar"></span><small>STATUS</small></th>
   </tr></thead><tbody id="body"></tbody></table></div>
   <div class="foot"><div id="shown">-</div><div>กดลูกศรหน้าบิลเพื่อดูรายการสินค้า (SKU)</div></div>
  </section>
@@ -191,8 +195,16 @@ async function loadBatches(keep){
 }
 async function loadBatch(){data=await rpc('batch',{batch_id:batchId});
   const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.bill_key));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
+const SORTS=[b=>b.custid+b.counterid,b=>b.docno2,b=>b.credit_doc13,b=>b.transdate,b=>b.branchname,b=>b.item_count,b=>b.qty,b=>b.amount,b=>b.status];
+let sk=-1,sd=1;   // sk=คอลัมน์ที่เรียง (-1=ไม่เรียง)  sd=1 ขึ้น / -1 ลง
+function sortRows(rows){if(sk<0)return rows;const f=SORTS[sk],num=sk>=5&&sk<=7;
+  return rows.map((b,i)=>[b,i]).sort(([a,i],[b,j])=>{const x=f(a),y=f(b),ex=x===''||x==null,ey=y===''||y==null;
+   if(ex||ey)return ex&&ey?i-j:ex?1:-1;   // ค่าว่างอยู่ท้ายเสมอ
+   return (num?x-y:String(x).localeCompare(String(y),'th'))*sd||i-j}).map(p=>p[0])}
+function head(){document.querySelectorAll('th.s').forEach(t=>{const i=+t.dataset.i,on=sk===i;t.classList.toggle('on',on);t.querySelector('.ar').textContent=on?(sd===1?'▲':'▼'):'⇅';t.setAttribute('aria-sort',on?(sd===1?'ascending':'descending'):'none')})}
+function clickSort(i){if(sk!==i){sk=i;sd=1}else if(sd===1)sd=-1;else sk=-1;render()}
 function visible(){const q=$('q').value.trim().toLowerCase();
-  return data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid].join(' ').toLowerCase().includes(q)))}
+  return sortRows(data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid].join(' ').toLowerCase().includes(q))))}
 const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function renderDd(all){
   const cnt=s=>all.filter(b=>b.status===s).length;
@@ -203,7 +215,7 @@ function renderDd(all){
 }
 function render(){
   const tb=$('body'), all=data?data.bills:[];
-  renderDd(all);
+  renderDd(all);head();
   $('subtitle').textContent=data?`Select bills to process · ${data.batch.run_date==='ALL'?'ข้อมูลทุกวัน':'ข้อมูลวันที่ '+data.batch.run_date}`:'Select bills to process';
   const cnt=s=>all.filter(b=>b.status===s).length;
   const sb=all.filter(b=>sel.has(b.bill_key));
@@ -234,6 +246,8 @@ $('body').addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-
   else if(t.dataset.k){t.checked?sel.add(t.dataset.k):sel.delete(t.dataset.k);render()}});
 // ตัวกรองสถานะ (dropdown สี)
 function ddToggle(on){$('dd').classList.toggle('open',on);$('ddb').setAttribute('aria-expanded',on?'true':'false')}
+document.querySelector('thead').addEventListener('click',e=>{const t=e.target.closest('th.s');if(t)clickSort(+t.dataset.i)});
+document.querySelector('thead').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('th.s');if(t){e.preventDefault();clickSort(+t.dataset.i)}}});
 $('ddb').onclick=()=>ddToggle(!$('dd').classList.contains('open'));
 $('ddp').addEventListener('click',e=>{const o=e.target.closest('[data-st]');if(!o)return;st=o.dataset.st;ddToggle(false);render()});
 document.addEventListener('click',e=>{if(!e.target.closest('#dd'))ddToggle(false)});
