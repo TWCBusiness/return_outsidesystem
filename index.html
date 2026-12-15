@@ -50,10 +50,10 @@ main{max-width:1500px;margin:0 auto;padding:28px 32px 48px;display:flex;flex-dir
 /* table */
 .wrap{overflow:auto;max-height:66vh}
 table{border-collapse:collapse;width:100%;min-width:1280px}
-thead th{position:sticky;top:0;z-index:2;background:#DCE4F2;border-bottom:2px solid #B8C4DA;padding:14px 16px;text-align:left;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;vertical-align:bottom}
+thead th{position:sticky;top:0;z-index:2;background:#DCE4F2;border-bottom:2px solid #B8C4DA;padding:12px 10px;text-align:left;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;vertical-align:bottom}
 thead th small{display:block;font-size:11px;font-weight:500;color:#3B4A60;letter-spacing:.03em}
-td{padding:14px 16px;border-top:1px solid #EAEEF4;vertical-align:middle;white-space:nowrap}
-td.n,th.n{text-align:right}td.amt,th.amt{text-align:right;padding-right:28px}td.stc,th.stc{padding-left:28px}
+td{padding:12px 10px;border-top:1px solid #EAEEF4;vertical-align:middle;white-space:nowrap}
+td.n,th.n{text-align:right}td.amt,th.amt{text-align:right;padding-right:16px}td.stc,th.stc{padding-left:16px}
 tr.bill:hover td{box-shadow:inset 0 0 0 999px rgba(30,64,175,.05)}
 tr.sel td{background:#E0F0FF}
 .s2{font-size:12px;color:var(--mut)}.b6{font-weight:600}
@@ -61,7 +61,7 @@ tr.sel td{background:#E0F0FF}
 .tg svg{transition:transform .12s}.tg.o svg{transform:rotate(90deg)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri)}
 .msg{color:#B91C1C;font-size:11px;white-space:normal;max-width:220px;margin-top:4px}
-tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
+tr.items>td{padding:0 16px 18px 100px;white-space:normal;border-top:0}
 .panel{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:920px}
 .panel .ph{padding:10px 16px;font-size:13px;font-weight:600;color:#334155;border-bottom:1px solid var(--line)}.panel .ph span{font-weight:400;color:var(--mut)}
 .panel table{min-width:0;font-size:13px}.panel th{position:static;background:#F8FAFC;border-bottom:1px solid var(--line);padding:8px 16px;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.03em}
@@ -74,13 +74,21 @@ tr.items>td{padding:0 16px 18px 140px;white-space:normal;border-top:0}
 th.s{cursor:pointer;user-select:none}th.s:hover{background:#D0DAEC}
 th.s .ar{display:inline-block;margin-left:6px;font-size:10px;color:#8896AD;letter-spacing:-2px;vertical-align:middle}
 th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
+/* Check Stock / Confirm Date */
+.rel{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px}
+.rel.b{background:#DBEAFE;color:#1E40AF}.rel.a{background:#EDE9FE;color:#5B21B6}.rel.s{background:#DCFCE7;color:#166534}
+.cs{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px}
+.cdc input[type=date]{display:block;height:36px;border:1px solid #D5DCE8;border-radius:8px;padding:0 8px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.cdc input[type=date].bad{border-color:#DC2626;background:#FEF2F2}
+.dim{color:#8896AD}
+#need{font-size:12px;color:#B45309;font-weight:600}
 /* popup ผลการบันทึก */
 #pop{position:fixed;inset:0;background:rgba(11,27,58,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
 #pop .box{background:#fff;border-radius:16px;padding:28px 28px 22px;width:min(380px,100%);text-align:center;box-shadow:0 20px 50px rgba(11,27,58,.35)}
 #pop .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
 #pop .ic.run{border:5px solid #E0E7FF;border-top-color:var(--pri);animation:sp 1s linear infinite}
 #pop .ic.ok{background:#DCFCE7;color:var(--go)}#pop .ic.warn{background:#FEF3C7;color:#B45309}
-#pop h3{margin:0 0 4px;font-size:18px}#pop p{margin:0;color:var(--mut);font-size:13px;word-break:break-word}
+#pop h3{margin:0 0 4px;font-size:18px}#pop p{white-space:pre-line;margin:0;color:var(--mut);font-size:13px;word-break:break-word}
 #pop .btns{display:flex;gap:10px;justify-content:center;margin-top:18px}#pop .btn{min-width:110px;justify-content:center}
 #pop .tm{margin-top:10px;font-size:12px;color:#8896AD}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -122,20 +130,19 @@ th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
    <div><div class="k">เลือกแล้ว · Selected</div><div class="n"><span id="selCount">0</span> <em>บิล</em></div></div>
    <div><div class="k">จำนวนชิ้น · QTY</div><div class="n" id="selQty">0</div></div>
    <div><div class="k">จำนวนเงิน · AMOUNT</div><div class="n" id="selAmt">0.00</div></div>
-   <div class="sp"></div>
+   <div class="sp"></div><div id="need"></div>
    <button class="btn bad" id="reject" type="button" disabled>ไม่รัน</button>
    <button class="btn go" id="approve" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="apTxt">อนุมัติ 0 บิล</span></button>
   </div>
   <div class="wrap"><table id="tbl"><thead><tr>
    <th><input type="checkbox" id="hdrChk" aria-label="เลือก/ไม่เลือกทั้งหมดที่แสดง"></th><th></th>
-   <th class="s" data-i="0" tabindex="0" role="button">ลูกค้า<span class="ar"></span><small>CUSTID · COUNTERID</small></th><th class="s" data-i="1" tabindex="0" role="button">เอกสาร<span class="ar"></span><small>DOCNO · DOCNO2</small></th>
-   <th class="s" data-i="2" tabindex="0" role="button">เลขที่บิล<span class="ar"></span><small>CREDIT_DOC13_SDH</small></th><th class="s" data-i="3" tabindex="0" role="button">วันที่บิล<span class="ar"></span><small>TRANSDATE</small></th>
-   <th class="s" data-i="4" tabindex="0" role="button">สาขา<span class="ar"></span><small>BRANCHNAME · BRANCHID · STORE_CODE · STOREID</small></th>
-   <th class="n s" data-i="5" tabindex="0" role="button">รายการ<span class="ar"></span><small>SKU</small></th><th class="n s" data-i="6" tabindex="0" role="button">จำนวนชิ้น<span class="ar"></span><small>QTY</small></th><th class="amt s" data-i="7" tabindex="0" role="button">จำนวนเงิน<span class="ar"></span><small>AMOUNT</small></th><th class="stc s" data-i="8" tabindex="0" role="button">สถานะ<span class="ar"></span><small>STATUS</small></th>
+   <th class="s" data-i="0" tabindex="0" role="button">รหัสร้านค้า<span class="ar"></span><small>CUSTID · COUNTERID</small></th><th class="s" data-i="1" tabindex="0" role="button">สาขา<span class="ar"></span><small>BRANCHNAME · BRANCHID · STORE</small></th>
+   <th class="s" data-i="2" tabindex="0" role="button">เอกสาร<span class="ar"></span><small>DOCNO · DOCNO2 · RETURN</small></th><th class="s" data-i="3" tabindex="0" role="button">เลขที่บิล<span class="ar"></span><small>CREDIT_DOC13 · ACTIVITY_DATE</small></th>
+   <th class="n s" data-i="4" tabindex="0" role="button">จำนวนชิ้น<span class="ar"></span><small>QTY</small></th><th class="amt s" data-i="5" tabindex="0" role="button">จำนวนเงิน<span class="ar"></span><small>AMOUNT</small></th><th class="s" data-i="6" tabindex="0" role="button">วันที่เช็คสต็อก<span class="ar"></span><small>CHECK STOCK DATE</small></th><th class="s" data-i="7" tabindex="0" role="button">Confirm Date<span class="ar"></span><small>วันที่ตัดข้อมูล</small></th><th class="stc s" data-i="8" tabindex="0" role="button">สถานะ<span class="ar"></span><small>STATUS</small></th>
   </tr></thead><tbody id="body"></tbody></table></div>
   <div class="foot"><div id="shown">-</div><div>กดลูกศรหน้าบิลเพื่อดูรายการสินค้า (SKU)</div></div>
  </section>
- <p class="note">ติ๊กบิลที่ต้องการแล้วกด “อนุมัติ” ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ · บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้</p>
+ <p class="note">ติ๊กบิลที่ต้องการ กรอก Confirm Date (วันที่ตัดข้อมูล) ให้ครบ แล้วกด “อนุมัติ” ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ โดยใช้ Confirm Date เป็น TRANSDATE · บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้</p>
 </main><div id="toast"></div>
 <div id="pop" role="dialog" aria-modal="true"><div class="box"><div class="ic" id="pIc"></div><h3 id="pT"></h3><p id="pS"></p><div class="tm" id="pTm"></div><div class="btns"><button class="btn" id="pC" type="button" style="display:none">ยกเลิก</button><button class="btn pri" id="pB" type="button">ปิด</button></div></div></div>
 <script>
@@ -143,6 +150,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const SELECTABLE=['WAITING','FAILED'];
+const LIM=7;   // Confirm Date ห่างจากวันที่เช็คสต็อกได้ไม่เกินกี่วัน (ต้องตรงกับ Code.gs/PY)
+const CS={'1':['Update แล้ว','#DCFCE7','#166534'],'3':['รอยอมรับ','#FEF3C7','#92400E'],'2':['ยกเลิก','#FEE2E2','#991B1B'],'5':['ยกเลิก','#FEE2E2','#991B1B']};
+const dnum=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return NaN;const t=Date.UTC(+m[1],+m[2]-1,+m[3]),d=new Date(t);return d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]?t/864e5:NaN};
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+function rng(b){const k=dnum(b.check_date);if(!isNaN(k))return[dstr(k-LIM),dstr(k+LIM)];
+  const m=/^(\d{4})-(\d{2})-\d{2}$/.exec(b.transdate||'');if(!m)return['',''];const last=new Date(Date.UTC(+m[1],+m[2],0)).getUTCDate();return[`${m[1]}-${m[2]}-01`,`${m[1]}-${m[2]}-${String(last).padStart(2,'0')}`]}
+function cfErr(b,v){if(!v)return'ยังไม่กรอก';if(isNaN(dnum(v)))return'รูปแบบวันที่ไม่ถูกต้อง';const[lo,hi]=rng(b);return lo&&v>=lo&&v<=hi?'':'นอกช่วงที่อนุญาต'}
+function rel(b,v){if(isNaN(dnum(b.check_date))||!v||cfErr(b,v))return'';const d=dnum(v)-dnum(b.check_date);
+  return d<0?'<span class="rel b">ก่อนเช็คสต็อก</span>':d>0?'<span class="rel a">หลังเช็คสต็อก</span>':'<span class="rel s">ตรงวันเช็คสต็อก</span>'}
+function csCell(b){if(!b.check_date)return'<span class="dim">ไม่พบรอบเช็คสต็อก</span>';
+  const c=CS[b.check_status]||['สถานะ '+b.check_status,'#F1F5F9','#334155'];return`<div class="b6">${esc(b.check_date)}</div><span class="cs" style="background:${c[1]};color:${c[2]}">${esc(c[0])}</span>`}
+const REASON={missing_confirm_date:'ยังไม่ได้กรอก Confirm Date',bad_date_format:'รูปแบบวันที่ไม่ถูกต้อง',out_of_range:'อยู่นอกช่วง ±7 วันจากวันที่เช็คสต็อก',out_of_month:'ไม่มีรอบเช็คสต็อก ต้องอยู่เดือนเดียวกับ Return Date',no_return_date:'ไม่พบ Return Date'};
+let cd={};   // bill_key -> Confirm Date ที่ผู้ใช้กรอก (ยังไม่บันทึก)
+const cdVal=b=>cd[b.bill_key]!==undefined?cd[b.bill_key]:(b.confirm_date||'');
 // สีสถานะ: [พื้นป้าย, ตัวอักษร, จุด]
 const META={WAITING:['#FEF3C7','#92400E','#D97706'],APPROVED:['#DBEAFE','#1E40AF','#2563EB'],PROCESSING:['#E0E7FF','#3730A3','#6366F1'],
  DONE:['#DCFCE7','#166534','#16A34A'],FAILED:['#FEE2E2','#991B1B','#DC2626'],DUPLICATE:['#F3E8FF','#6B21A8','#A855F7'],REJECTED:['#F1F5F9','#475569','#94A3B8']};
@@ -213,16 +234,16 @@ async function loadBatches(keep){
 }
 async function loadBatch(){data=await rpc('batch',{batch_id:batchId});
   const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.bill_key));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
-const SORTS=[b=>b.custid+b.counterid,b=>b.docno2,b=>b.credit_doc13,b=>b.transdate,b=>b.branchname,b=>b.item_count,b=>b.qty,b=>b.amount,b=>b.status];
+const SORTS=[b=>b.custid+b.counterid,b=>b.branchname,b=>b.docno2,b=>b.credit_doc13,b=>b.qty,b=>b.amount,b=>b.check_date,b=>cdVal(b),b=>b.status];
 let sk=-1,sd=1;   // sk=คอลัมน์ที่เรียง (-1=ไม่เรียง)  sd=1 ขึ้น / -1 ลง
-function sortRows(rows){if(sk<0)return rows;const f=SORTS[sk],num=sk>=5&&sk<=7;
+function sortRows(rows){if(sk<0)return rows;const f=SORTS[sk],num=sk>=4&&sk<=5;
   return rows.map((b,i)=>[b,i]).sort(([a,i],[b,j])=>{const x=f(a),y=f(b),ex=x===''||x==null,ey=y===''||y==null;
    if(ex||ey)return ex&&ey?i-j:ex?1:-1;   // ค่าว่างอยู่ท้ายเสมอ
    return (num?x-y:String(x).localeCompare(String(y),'th'))*sd||i-j}).map(p=>p[0])}
 function head(){document.querySelectorAll('th.s').forEach(t=>{const i=+t.dataset.i,on=sk===i;t.classList.toggle('on',on);t.querySelector('.ar').textContent=on?(sd===1?'▲':'▼'):'⇅';t.setAttribute('aria-sort',on?(sd===1?'ascending':'descending'):'none')})}
 function clickSort(i){if(sk!==i){sk=i;sd=1}else if(sd===1)sd=-1;else sk=-1;render()}
 function visible(){const q=$('q').value.trim().toLowerCase();
-  return sortRows(data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid].join(' ').toLowerCase().includes(q))))}
+  return sortRows(data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid,b.activity_date,b.transdate].join(' ').toLowerCase().includes(q))))}
 const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function renderDd(all){
   const cnt=s=>all.filter(b=>b.status===s).length;
@@ -231,6 +252,8 @@ function renderDd(all){
   $('ddcur').innerHTML=badge(cur[1],cur[2]);
   $('ddp').innerHTML=defs.map(d=>`<button type="button" class="opt ${d[0]===st?'on':''}" data-st="${d[0]}">${badge(d[1],d[2])}<span class="c">${fmt(d[3])}${d[0]===st?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':''}</span></button>`).join('');
 }
+function cdCell(b){const v=cdVal(b),[lo,hi]=rng(b),bad=v&&cfErr(b,v);
+  return`<input type="date" data-cd="${esc(b.bill_key)}" value="${esc(v)}" min="${lo}" max="${hi}" class="${bad?'bad':''}" title="${isNaN(dnum(b.check_date))?'ไม่มีรอบเช็คสต็อก: เลือกได้เฉพาะเดือนเดียวกับ Return Date':'เลือกได้ ±'+LIM+' วันจากวันที่เช็คสต็อก'}" aria-label="Confirm Date บิล ${esc(b.bill_key)}">${rel(b,v)}`}
 function render(){
   const tb=$('body'), all=data?data.bills:[];
   renderDd(all);head();
@@ -242,16 +265,19 @@ function render(){
    ['DONE',cnt('DONE'),'#16A34A','#DCFCE7'],['FAILED',cnt('FAILED'),'#DC2626','#FEE2E2']]
    .map(([l,n,c,t])=>`<div class="kpi"><div class="l"><span class="d" style="background:${c};box-shadow:0 0 0 4px ${t}"></span>${l}</div><div class="v"><b>${fmt(n)}</b><span>บิล</span></div></div>`).join('');
   $('selCount').textContent=fmt(sb.length);$('selQty').textContent=fmt(sb.reduce((a,b)=>a+b.qty,0));$('selAmt').textContent=fmt(sb.reduce((a,b)=>a+b.amount,0),2);
-  const n=sb.length;$('approve').disabled=!n;$('reject').disabled=!n;$('apTxt').textContent=`อนุมัติ ${n} บิล`;
+  const n=sb.length,badN=sb.filter(b=>cfErr(b,cdVal(b))).length;$('approve').disabled=!n||badN>0;$('reject').disabled=!n;$('apTxt').textContent=`อนุมัติ ${n} บิล`;
+  $('need').textContent=badN?`ยังกรอก Confirm Date ไม่ครบ/ไม่ถูกต้อง ${badN} บิล`:'';
   if(!data){tb.innerHTML='<tr><td colspan="11" class="empty">ยังไม่มีข้อมูล รอ PY อัปโหลดข้อมูลรายวัน</td></tr>';$('shown').textContent='แสดง 0 จาก 0 บิล';$('hdrChk').checked=false;return}
   tb.innerHTML=v.length?v.map(b=>{const k=esc(b.bill_key),dc=b.credit_doc13?esc(b.credit_doc13):'<span class="nodoc">ยังไม่มีเลข</span>',can=SELECTABLE.includes(b.status),o=open.has(b.bill_key),m=Object.prototype.hasOwnProperty.call(META,b.status)?META[b.status]:ALLM;
    let h=`<tr class="bill ${sel.has(b.bill_key)?'sel':''}"><td>${can?`<input type="checkbox" data-k="${k}" aria-label="เลือกบิล ${k}" ${sel.has(b.bill_key)?'checked':''}>`:''}</td>
    <td><button type="button" class="tg ${o?'o':''}" data-t="${k}" aria-label="ดูรายการสินค้าของบิล ${k}">${CHEV}</button></td>
    <td><div class="b6">${esc(b.custid)}</div><div class="s2">${esc(b.counterid)}</div></td>
-   <td><div class="b6">${esc(b.docno)}</div><div class="s2">${esc(b.docno2)}</div></td>
-   <td>${dc}</td><td>${esc(b.transdate)}</td>
-   <td><div class="b6">${esc(b.branchname)}</div><div class="s2">${esc(b.branchid)} · ${esc(b.store_code)} · ${esc(b.storeid)}</div></td>
-   <td class="n">${esc(b.item_count)}</td><td class="n">${fmt(b.qty)}</td><td class="amt b6">${fmt(b.amount,2)}</td>
+   <td><div class="b6">${esc(b.branchname)}</div><div class="s2">${esc(b.branchid)} · ${esc(b.store_code)}</div></td>
+   <td><div class="b6">${esc(b.docno)}</div><div class="s2">${esc(b.docno2)}</div><div class="s2">${esc(b.transdate)}</div></td>
+   <td><div>${dc}</div><div class="s2">${esc(b.activity_date)}</div></td>
+   <td class="n">${fmt(b.qty)}</td><td class="amt b6">${fmt(b.amount,2)}</td>
+   <td>${csCell(b)}</td>
+   <td class="cdc">${can?cdCell(b):(b.confirm_date?`<div class="b6">${esc(b.confirm_date)}</div>${rel(b,b.confirm_date)}`:'<span class="dim">-</span>')}</td>
    <td class="stc">${badge(b.status,m)}${b.result_msg?`<div class="msg">${esc(b.result_msg)}</div>`:''}</td></tr>`;
    if(o)h+=`<tr class="items"><td colspan="11"><div class="panel"><div class="ph">รายการสินค้า · SKU <span>${esc(b.item_count)} รายการ</span></div><table><thead><tr><th>SEQ</th><th>ITEMCODE</th><th>ITEM_BARCODE_IBC</th><th class="n">PRICENOVAT</th><th class="n">QTY</th><th class="n">AMOUNT</th></tr></thead><tbody>`+
      b.items.map(i=>`<tr><td>${esc(i.seq)}</td><td>${esc(i.itemcode)}</td><td>${esc(i.item_barcode_ibc)}</td><td class="n">${fmt(i.pricenovat,2)}</td><td class="n">${fmt(i.qty)}</td><td class="n">${fmt(i.amount,2)}</td></tr>`).join('')+`</tbody></table></div></td></tr>`;
@@ -259,6 +285,7 @@ function render(){
   $('shown').textContent=`แสดง ${fmt(v.length)} จาก ${fmt(all.length)} บิล`;
   const vs=v.filter(b=>SELECTABLE.includes(b.status));$('hdrChk').checked=vs.length>0&&vs.every(b=>sel.has(b.bill_key));
 }
+$('body').addEventListener('change',e=>{const t=e.target.closest('[data-cd]');if(!t)return;cd[t.dataset.cd]=t.value;render()});
 $('body').addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-k]');if(!t)return;
   if(t.dataset.t){const k=t.dataset.t;open.has(k)?open.delete(k):open.add(k);render()}
   else if(t.dataset.k){t.checked?sel.add(t.dataset.k):sel.delete(t.dataset.k);render()}});
@@ -279,15 +306,22 @@ async function act(kind){const docs=selVisible();if(!docs.length)return;
   const hid=sel.size-docs.length;   // บิลที่ติ๊กไว้แต่ถูกตัวกรอง/ค้นหาซ่อนอยู่ ไม่รวมในการบันทึก
   const txt=(kind==='approve'?`อนุมัติให้รัน ${docs.length} บิล ?`:`กำหนดให้ "ไม่รัน" ${docs.length} บิล ?`)+(hid>0?`\n(มีบิลที่เลือกไว้แต่ถูกซ่อนด้วยตัวกรอง ${hid} บิล ไม่รวมในการบันทึกนี้)`:'');if(!confirm(txt))return;
   showPop('run','กำลังบันทึก...','กรุณารอสักครู่ อย่าปิดหน้านี้',false);
-  try{const r=await rpc(kind,{batch_id:batchId,bill_keys:docs});
+  try{const body={batch_id:batchId,bill_keys:docs};
+   if(kind==='approve'){body.confirm_dates={};const by=new Map(data.bills.map(b=>[b.bill_key,b]));docs.forEach(k=>{body.confirm_dates[k]=cdVal(by.get(k))})}
+   const r=await rpc(kind,body);
+   if(kind==='approve'&&r.invalid&&r.invalid.length){
+    const bad=new Set(r.invalid.map(x=>x.bill_key));docs.forEach(k=>{if(!bad.has(k))sel.delete(k)});
+    try{await loadBatch()}catch(e){if(e.message==='401')return}
+    const why=r.invalid.slice(0,5).map(x=>`${x.bill_key}: ${REASON[x.reason]||x.reason}`).join('\n')+(r.invalid.length>5?`\n... และอีก ${r.invalid.length-5} บิล`:'');
+    showPop('warn','อนุมัติบางบิลไม่สำเร็จ',(r.updated?`อนุมัติสำเร็จ ${r.updated} บิล แต่ `:'')+`${r.invalid.length} บิล Confirm Date ไม่ถูกต้อง\n${why}`,true);return}
    showPop('ok','บันทึกแล้ว',kind==='approve'?`อนุมัติ ${r.updated} บิลเรียบร้อย ระบบจะสร้างไฟล์ TXT ต่อโดยอัตโนมัติ ดูผลได้ที่คอลัมน์สถานะ`:`กำหนดให้ "ไม่รัน" ${r.updated} บิลเรียบร้อย`,true);
-   docs.forEach(k=>sel.delete(k));try{await loadBatch()}catch(e){if(e.message!=='401')toast('โหลดรายการใหม่ไม่สำเร็จ: '+e.message)}}
+   docs.forEach(k=>{sel.delete(k);delete cd[k]});try{await loadBatch()}catch(e){if(e.message!=='401')toast('โหลดรายการใหม่ไม่สำเร็จ: '+e.message)}}
   catch(e){if(e.message==='401')return;showPop('warn','บันทึกไม่สำเร็จ','ผิดพลาด: '+e.message+' กรุณาลองใหม่อีกครั้ง',true)}}
 $('approve').onclick=()=>act('approve');$('reject').onclick=()=>act('reject');
-$('csv').onclick=()=>{if(!data)return;const H=['STOREID','STORE_CODE','BRANCHID','BRANCHNAME','CUSTID','COUNTERID','DOCNO','DOCNO2','TRANSDATE','SEQ','ITEMCODE','ITEM_BARCODE_IBC','PRICENOVAT','QTY','AMOUNT','CREDIT_DOC13_SDH','STATUS'];
+$('csv').onclick=()=>{if(!data)return;const H=['STOREID','STORE_CODE','BRANCHID','BRANCHNAME','CUSTID','COUNTERID','DOCNO','DOCNO2','RETURN_DATE','ACTIVITY_DATE_SDH','CHECK_STOCK_DATE','CHECK_STATUS','CONFIRM_DATE','SEQ','ITEMCODE','ITEM_BARCODE_IBC','PRICENOVAT','QTY','AMOUNT','CREDIT_DOC13_SDH','STATUS'];
   const q=s=>{s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s))s="'"+s;   // กัน Excel ตีเป็นสูตร (เว้นตัวเลขติดลบปกติ)
     return '"'+s.replace(/"/g,'""')+'"'};const rows=[H.join(',')];
-  visible().forEach(b=>b.items.forEach(i=>rows.push([b.storeid,b.store_code,b.branchid,b.branchname,b.custid,b.counterid,b.docno,b.docno2,b.transdate,i.seq,i.itemcode,i.item_barcode_ibc,i.pricenovat,i.qty,i.amount,b.credit_doc13,b.status].map(q).join(','))));
+  visible().forEach(b=>b.items.forEach(i=>rows.push([b.storeid,b.store_code,b.branchid,b.branchname,b.custid,b.counterid,b.docno,b.docno2,b.transdate,b.activity_date,b.check_date,b.check_status,(SELECTABLE.includes(b.status)?cdVal(b):b.confirm_date),i.seq,i.itemcode,i.item_barcode_ibc,i.pricenovat,i.qty,i.amount,b.credit_doc13,b.status].map(q).join(','))));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='lotus_return_'+data.batch.run_date+'.csv';a.click()};
 render();startup();
 </script></body></html>
