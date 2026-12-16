@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LOTUS Return - เลือกบิลเพื่อรันรับคืน</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F5F9;--ink:#0F172A;--mut:#55657A;--line:#E6EAF1;--navy:#0B1B3A;--pri:#4F46E5;--go:#15803D}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.5 'Noto Sans Thai','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+body{margin:0;font:14px/1.5 'IBM Plex Sans Thai','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
 button,input,select{font-family:inherit}
 :focus-visible{outline:2px solid #6366F1;outline-offset:2px}
 .btn{cursor:pointer;border-radius:10px;font-size:14px;font-weight:500;height:40px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:1px solid #D5DCE8;background:#fff;color:var(--ink)}
@@ -97,42 +97,93 @@ th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
 #gate h2{margin:0 0 8px;font-size:18px}#gate p{color:var(--mut);margin:6px 0 16px}
 @media(max-width:700px){.top .in,main{padding-left:16px;padding-right:16px}}
 .nodoc{display:inline-block;padding:1px 8px;border-radius:999px;background:#F1F4F9;color:#6B7A90;font-size:12px;font-weight:500;border:1px solid #DCE4F2}
+/* ===== หน้าตาใหม่ ===== */
+:root{--bg:#EEF1F8;--ink:#121A35;--mut:#5A6784;--line:#E3E8F4;--navy:#111A3A;--pri:#4F46E5}
+.btn{border-radius:12px;border-color:#D6DCEA}
+.hero{background:var(--navy);color:#fff;padding-bottom:88px}
+.hero .titlebar{max-width:1500px;margin:0 auto;padding:14px 32px 0}
+.hero .titlebar h2{font-size:28px}.hero .titlebar .sub{color:#B6C0E0}
+.hero .top .in{padding-top:18px}
+main{margin-top:-68px;padding-top:0;padding-bottom:130px;gap:18px}
+.tools .btn{height:44px}
+/* ปฏิทินวันที่ข้อมูล */
+#cal{position:relative}#calBtn{min-width:250px;color:var(--ink)}#calBtn small{color:var(--mut);font-size:12px}
+#calPop{display:none;position:absolute;top:52px;right:0;z-index:30;width:320px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(10,16,45,.35)}
+#cal.open #calPop{display:block}
+.cnav{display:flex;align-items:center;justify-content:space-between}.cnav .btn{height:36px;padding:0 14px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;margin-top:8px}
+.cgrid span{font-size:12px;color:var(--mut)}
+.day{height:36px;border:0;background:transparent;border-radius:10px;position:relative;font:inherit;color:#A5AEC4;padding:0}
+.day.has{background:#EEF0FF;color:var(--ink);font-weight:700;cursor:pointer}
+.day.has::after{content:'';position:absolute;left:calc(50% - 2px);bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--pri)}
+.day.on{background:var(--pri);color:#fff}.day.on::after{background:#fff}
+#calInfo{font-size:12px;color:var(--mut);margin:10px 0;min-height:18px}
+#calList{display:flex;flex-direction:column;gap:6px;max-height:160px;overflow:auto;margin-bottom:8px}
+#calPop .wide{width:100%;justify-content:center;height:auto;min-height:40px;padding:6px 12px}
+/* KPI กดกรองได้ */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{font:inherit;color:var(--ink);text-align:left;cursor:pointer;border:2px solid transparent;border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(15,23,42,.06);transition:transform .15s,box-shadow .15s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,24,64,.12)}
+.kpi .l{justify-content:space-between;color:var(--ink);font-weight:600}
+.kpi .v{margin:0}.kpi .v b{font-size:36px;line-height:1}
+.kpi .m{display:block;height:5px;border-radius:9px;background:#EDF0F7;overflow:hidden}.kpi .m i{display:block;height:100%}
+/* การ์ดและตาราง */
+.card{border:0;border-radius:20px;overflow:visible;box-shadow:0 8px 28px rgba(16,24,64,.07)}
+.search{border:0;background:#F2F4FA;border-radius:12px}.ddb{border-radius:12px}
+.wrap{max-height:calc(100vh - 210px);min-height:320px}
+td.stc,th.stc,td.amt,th.amt{padding-left:6px;padding-right:6px}thead th{background:#F5F7FC;border-bottom:1px solid var(--line);vertical-align:top;line-height:20px;padding:12px 7px;font-size:13px}
+thead th small{margin-top:2px;line-height:16px;white-space:nowrap;color:var(--mut)}
+td{padding:13px 7px}
+tr.sel td{background:#EEF0FF}
+.foot{background:#fff;border-radius:0 0 20px 20px}
+.tg{width:44px;height:44px}
+.rel,.rel.b,.rel.a,.rel.s{background:#F1F3F7;color:#4B5568}
+/* แถบสรุปลอยด้านล่าง */
+.sum{position:fixed;left:32px;right:32px;bottom:18px;z-index:15;max-width:1436px;margin:0 auto;background:var(--navy);color:#fff;border:0;border-radius:18px;padding:12px 20px;box-shadow:0 16px 40px rgba(10,16,45,.35)}
+.sum .k,.sum .n em{color:#B6C0E0}
+.sum .bulk{display:flex;align-items:center;gap:8px;font-size:13px}
+.sum .bulk input{height:38px;border:0;border-radius:10px;padding:0 8px;font:inherit;background:#fff;color:var(--ink)}
+#need{color:#FCD34D}
+.sum .btn.bad{background:transparent;color:#FCA5A5;border-color:#7F3B4B}
+#toast{bottom:110px}
+@media(max-width:900px){.sum{position:static;margin:0 16px 16px}main{padding-bottom:18px}.hero .titlebar{padding-left:16px;padding-right:16px}#calPop{right:auto;left:0}}
 </style></head><body>
 <div id="gate"><div class="box"><h2>LOTUS Return</h2><p id="gmsg">กำลังตรวจสอบการเข้าสู่ระบบ...</p>
 <button class="btn pri" id="gbtn" style="display:none">เข้าสู่ระบบผ่านเว็บหลัก</button></div></div>
 
-<header class="top"><div class="in">
+<header class="hero"><div class="top"><div class="in">
  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
   <div><h1>LOTUS Return</h1><small>ระบบอนุมัติไฟล์รับคืน · Return Approval</small></div></div>
  <div class="user"><div class="who"><div class="av" id="av">--</div><div><small>EmpID</small><b id="who">-</b></div></div>
   <button id="logout" class="btn ghost" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>ออกจากระบบ</button></div>
-</div></header>
-
-<main>
+</div>
+</div>
  <div class="titlebar">
   <div><h2>เลือกบิลที่ต้องการรัน</h2><div class="sub" id="subtitle">Select bills to process</div></div>
-  <div class="tools"><label>วันที่ข้อมูล <select id="batchSel" class="btn" style="padding:0 12px"></select></label>
-   <button id="reload" class="btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>รีเฟรช</button></div>
+  <div class="tools"><div id="cal"><button type="button" class="btn" id="calBtn" aria-haspopup="dialog" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><small>วันที่ข้อมูล</small><b id="calLabel">-</b></button>
+    <div id="calPop" role="dialog" aria-label="เลือกวันที่ข้อมูล">
+     <div class="cnav"><button type="button" class="btn" id="calPrev" aria-label="เดือนก่อนหน้า">&lsaquo;</button><b id="calMonth"></b><button type="button" class="btn" id="calNext" aria-label="เดือนถัดไป">&rsaquo;</button></div>
+     <div class="cgrid"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+     <div class="cgrid" id="calDays"></div>
+     <div id="calInfo"></div><div id="calList"></div>
+     <button type="button" class="btn wide" id="calAll">ทุกวัน (ALL)</button>
+    </div></div>
+   <button id="reload" class="btn ghost" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>รีเฟรช</button></div>
  </div>
+</header>
+
+<main>
  <section class="kpis" id="chips" aria-label="สรุปสถานะ"></section>
  <section class="card">
   <div class="bar">
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55657A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input type="search" id="q" placeholder="ค้นหา ลูกค้า / DOCNO / สาขา / เลขที่บิล" aria-label="ค้นหาบิล"></label>
+    <input type="search" id="q" placeholder="ค้นหา รหัสร้านค้า / DOCNO / สาขา / เลขที่บิล" aria-label="ค้นหาบิล"></label>
    <div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="กรองตามสถานะ">สถานะ · Status <span id="ddcur"></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="ddp" id="ddp"></div></div>
    <button class="btn" id="selAll" type="button">เลือกทั้งหมด</button><button class="btn" id="clr" type="button">ล้างที่เลือก</button>
    <div class="sp"></div>
    <button class="btn" id="csv" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>ดาวน์โหลด CSV</button>
-  </div>
-  <div class="sum">
-   <div><div class="k">เลือกแล้ว · Selected</div><div class="n"><span id="selCount">0</span> <em>บิล</em></div></div>
-   <div><div class="k">จำนวนชิ้น · QTY</div><div class="n" id="selQty">0</div></div>
-   <div><div class="k">จำนวนเงิน · AMOUNT</div><div class="n" id="selAmt">0.00</div></div>
-   <div class="sp"></div><div id="need"></div>
-   <button class="btn bad" id="reject" type="button" disabled>ไม่รัน</button>
-   <button class="btn go" id="approve" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="apTxt">อนุมัติ 0 บิล</span></button>
   </div>
   <div class="wrap"><table id="tbl"><thead><tr>
    <th><input type="checkbox" id="hdrChk" aria-label="เลือก/ไม่เลือกทั้งหมดที่แสดง"></th><th></th>
@@ -143,7 +194,17 @@ th.s.on .ar{color:var(--pri);letter-spacing:0;font-size:12px}
   <div class="foot"><div id="shown">-</div><div>กดลูกศรหน้าบิลเพื่อดูรายการสินค้า (SKU)</div></div>
  </section>
  <p class="note">ติ๊กบิลที่ต้องการ กรอก Confirm Date (วันที่ตัดข้อมูล) ให้ครบ แล้วกด “อนุมัติ” ระบบจะส่งให้ PAD สร้างไฟล์ TXT ต่อ โดยใช้ Confirm Date เป็น TRANSDATE · บิลที่ล้มเหลวเลือกซ้ำเพื่อรันใหม่ได้</p>
-</main><div id="toast"></div>
+</main>
+  <div class="sum">
+   <div><div class="k">เลือกแล้ว · Selected</div><div class="n"><span id="selCount">0</span> <em>บิล</em></div></div>
+   <div><div class="k">จำนวนชิ้น · QTY</div><div class="n" id="selQty">0</div></div>
+   <div><div class="k">จำนวนเงิน · AMOUNT</div><div class="n" id="selAmt">0.00</div></div>
+   <label class="bulk">ใส่ Confirm Date ให้บิลที่เลือก <input type="date" id="bulk"></label>
+   <div class="sp"></div><div id="need" role="status"></div>
+   <button class="btn bad" id="reject" type="button" disabled>ไม่รัน</button>
+   <button class="btn go" id="approve" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="apTxt">อนุมัติ 0 บิล</span></button>
+  </div>
+<div id="toast"></div>
 <div id="pop" role="dialog" aria-modal="true"><div class="box"><div class="ic" id="pIc"></div><h3 id="pT"></h3><p id="pS"></p><div class="tm" id="pTm"></div><div class="btns"><button class="btn" id="pC" type="button" style="display:none">ยกเลิก</button><button class="btn pri" id="pB" type="button">ปิด</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -160,7 +221,7 @@ function cfErr(b,v){if(!v)return'ยังไม่กรอก';if(isNaN(dnum(v
 function rel(b,v){if(isNaN(dnum(b.check_date))||!v||cfErr(b,v))return'';const d=dnum(v)-dnum(b.check_date);
   return d<0?'<span class="rel b">ก่อนเช็คสต็อก</span>':d>0?'<span class="rel a">หลังเช็คสต็อก</span>':'<span class="rel s">ตรงวันเช็คสต็อก</span>'}
 function csCell(b){if(!b.check_date)return'<span class="dim">ไม่พบรอบเช็คสต็อก</span>';
-  const c=CS[b.check_status]||['สถานะ '+b.check_status,'#F1F5F9','#334155'];return`<div class="b6">${esc(b.check_date)}</div><span class="cs" style="background:${c[1]};color:${c[2]}">${esc(c[0])}</span>`}
+  const c=CS[b.check_status]||['สถานะ '+b.check_status,'#F1F5F9','#334155'];return`<div class="b6">${esc(b.check_date)}</div><div class="s2">${esc(c[0])}</div>`}
 const REASON={missing_confirm_date:'ยังไม่ได้กรอก Confirm Date',bad_date_format:'รูปแบบวันที่ไม่ถูกต้อง',out_of_range:'อยู่นอกช่วง ±7 วันจากวันที่เช็คสต็อก',out_of_month:'ไม่มีรอบเช็คสต็อก ต้องอยู่เดือนเดียวกับ Return Date',no_return_date:'ไม่พบ Return Date'};
 let cd={};   // bill_key -> Confirm Date ที่ผู้ใช้กรอก (ยังไม่บันทึก)
 const cdVal=b=>cd[b.bill_key]!==undefined?cd[b.bill_key]:(b.confirm_date||'');
@@ -223,14 +284,44 @@ async function startup(){
 }
 $('logout').onclick=async()=>{try{await rpc('logout')}catch(e){}
   TOKEN='';try{sessionStorage.removeItem('lotus_token')}catch(e){};gate('ออกจากระบบแล้ว',true)};
+// ===== ปฏิทินเลือกวันที่ข้อมูล =====
+let batches=[],calM='';   // calM = เดือนที่แสดงอยู่ (YYYY-MM)
+const MT=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const bdate=b=>{const m=/^\d{4}-\d{2}-\d{2}/.exec(String(b.run_date||''));return m?m[0]:''};
+const thd=d=>`${+d.slice(8,10)} ${MT[+d.slice(5,7)-1]} ${+d.slice(0,4)+543}`;
+const binfo=b=>`${b.bills} บิล, รอเลือก ${b.waiting||0}`;
+function renderCal(pickDay){
+  const cur=batches.find(b=>String(b.id)===String(batchId));
+  $('calLabel').textContent=!batches.length?'-':!cur?'ทุกวัน':bdate(cur)?thd(bdate(cur)):String(cur.run_date);
+  const tot=batches.reduce((a,b)=>a+b.bills,0),wt=batches.reduce((a,b)=>a+(b.waiting||0),0);
+  $('calAll').textContent=`ทุกวัน (ALL) · ${tot} บิล, รอเลือก ${wt}`;
+  if(!calM){const last=batches.map(bdate).filter(Boolean).sort().pop();const n=new Date();calM=last?last.slice(0,7):`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`}
+  const y=+calM.slice(0,4),m=+calM.slice(5,7),lead=new Date(Date.UTC(y,m-1,1)).getUTCDay(),len=new Date(Date.UTC(y,m,0)).getUTCDate();
+  $('calMonth').textContent=`${MT[m-1]} ${y+543}`;
+  let h='<span></span>'.repeat(lead);
+  for(let d=1;d<=len;d++){const k=`${calM}-${String(d).padStart(2,'0')}`,l=batches.filter(b=>bdate(b)===k),on=cur&&bdate(cur)===k;
+    const info=l.length?`${thd(k)} · ${l.map(binfo).join(' / ')}`:'';
+    h+=`<button type="button" class="day ${l.length?'has':''} ${on?'on':''}" data-d="${k}" title="${esc(info)}" aria-label="${esc(info||thd(k))}" ${l.length?'':'disabled'}>${d}</button>`}
+  $('calDays').innerHTML=h;
+  $('calInfo').textContent=cur&&bdate(cur)?`ที่เลือก: ${binfo(cur)}`:'วันที่มีจุด = มีข้อมูล เลือกได้';
+  // แสดงเป็นรายการเมื่อวันเดียวมีหลายชุด หรือชื่อชุดไม่ใช่รูปแบบวันที่
+  const list=batches.filter(b=>pickDay?bdate(b)===pickDay:!bdate(b));
+  $('calList').innerHTML=list.map(b=>`<button type="button" class="btn wide" data-b="${esc(b.id)}">${esc(b.run_date)} #${esc(b.id)} (${esc(binfo(b))})</button>`).join('');
+}
+function calToggle(on){$('cal').classList.toggle('open',on);$('calBtn').setAttribute('aria-expanded',on?'true':'false')}
+function pickBatch(id){calToggle(false);batchId=String(id);sel.clear();renderCal();withLoad(loadBatch)}
+$('calBtn').onclick=()=>{const on=!$('cal').classList.contains('open');if(on){const c=batches.find(b=>String(b.id)===String(batchId));if(c&&bdate(c))calM=bdate(c).slice(0,7);renderCal()}calToggle(on)};
+const calMove=n=>{const d=new Date(Date.UTC(+calM.slice(0,4),+calM.slice(5,7)-1+n,1));calM=d.toISOString().slice(0,7);renderCal()};
+$('calPrev').onclick=()=>calMove(-1);$('calNext').onclick=()=>calMove(1);
+$('calAll').onclick=()=>pickBatch('ALL');
+$('calDays').addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(!t)return;const l=batches.filter(b=>bdate(b)===t.dataset.d);if(l.length===1)pickBatch(l[0].id);else if(l.length)renderCal(t.dataset.d)});
+$('calList').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(t)pickBatch(t.dataset.b)});
+document.addEventListener('click',e=>{if(!e.composedPath().includes($('cal')))calToggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')calToggle(false)});
 async function loadBatches(keep){
-  const list=(await rpc('batches')).batches;const s=$('batchSel');s.innerHTML='';
-  if(!list.length){data=null;render();return}
-  const tot=list.reduce((a,b)=>a+b.bills,0),wt=list.reduce((a,b)=>a+(b.waiting||0),0);
-  const add=(v,txt)=>{const o=document.createElement('option');o.value=v;o.textContent=txt;s.appendChild(o)};
-  add('ALL',`ALL · ทุกวัน  (${tot} บิล, รอเลือก ${wt})`);
-  list.forEach(b=>add(b.id,`${b.run_date}  (${b.bills} บิล, รอเลือก ${b.waiting||0})`));
-  batchId=keep&&(keep==='ALL'||list.some(b=>b.id==keep))?keep:'ALL';s.value=batchId;await loadBatch()
+  batches=(await rpc('batches')).batches;
+  if(!batches.length){data=null;renderCal();render();return}
+  batchId=keep&&(keep==='ALL'||batches.some(b=>String(b.id)===String(keep)))?String(keep):'ALL';renderCal();await loadBatch()
 }
 async function loadBatch(){data=await rpc('batch',{batch_id:batchId});
   const ids=new Set(data.bills.filter(b=>SELECTABLE.includes(b.status)).map(b=>b.bill_key));sel=new Set([...sel].filter(x=>ids.has(x)));render()}
@@ -242,12 +333,15 @@ function sortRows(rows){if(sk<0)return rows;const f=SORTS[sk],num=sk>=4&&sk<=5;
    return (num?x-y:String(x).localeCompare(String(y),'th'))*sd||i-j}).map(p=>p[0])}
 function head(){document.querySelectorAll('th.s').forEach(t=>{const i=+t.dataset.i,on=sk===i;t.classList.toggle('on',on);t.querySelector('.ar').textContent=on?(sd===1?'▲':'▼'):'⇅';t.setAttribute('aria-sort',on?(sd===1?'ascending':'descending'):'none')})}
 function clickSort(i){if(sk!==i){sk=i;sd=1}else if(sd===1)sd=-1;else sk=-1;render()}
+// st: ''=ALL, 'PROG'=APPROVED+PROCESSING
+const match=(b,s)=>!s||(s==='PROG'?b.status==='APPROVED'||b.status==='PROCESSING':b.status===s);
 function visible(){const q=$('q').value.trim().toLowerCase();
-  return sortRows(data.bills.filter(b=>(!st||b.status===st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid,b.activity_date,b.transdate].join(' ').toLowerCase().includes(q))))}
+  return sortRows(data.bills.filter(b=>match(b,st)&&(!q||[b.custid,b.docno,b.docno2,b.credit_doc13,b.branchid,b.branchname,b.store_code,b.counterid,b.activity_date,b.transdate].join(' ').toLowerCase().includes(q))))}
 const CHEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function renderDd(all){
-  const cnt=s=>all.filter(b=>b.status===s).length;
-  const defs=[['','ALL',ALLM,all.length]].concat(Object.keys(META).map(k=>[k,k,META[k],cnt(k)]));
+  const cnt=s=>all.filter(b=>match(b,s)).length;
+  const defs=[['','ALL',ALLM,all.length],['WAITING','WAITING',META.WAITING,cnt('WAITING')],['PROG','APPROVED / PROCESSING',META.APPROVED,cnt('PROG')]]
+   .concat(Object.keys(META).filter(k=>k!=='WAITING').map(k=>[k,k,META[k],cnt(k)]));
   const cur=defs.find(d=>d[0]===st)||defs[0];
   $('ddcur').innerHTML=badge(cur[1],cur[2]);
   $('ddp').innerHTML=defs.map(d=>`<button type="button" class="opt ${d[0]===st?'on':''}" data-st="${d[0]}">${badge(d[1],d[2])}<span class="c">${fmt(d[3])}${d[0]===st?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':''}</span></button>`).join('');
@@ -261,10 +355,10 @@ function render(){
   const cnt=s=>all.filter(b=>b.status===s).length;
   const v=data?visible():[];
   const sb=v.filter(b=>sel.has(b.bill_key));   // นับเฉพาะบิลที่เลือกและมองเห็นอยู่
-  $('chips').innerHTML=[['ALL',all.length,'#64748B','#E2E8F0'],['WAITING',cnt('WAITING'),'#D97706','#FEF3C7'],['APPROVED / PROCESSING',cnt('APPROVED')+cnt('PROCESSING'),'#2563EB','#DBEAFE'],
-   ['DONE',cnt('DONE'),'#16A34A','#DCFCE7'],['FAILED',cnt('FAILED'),'#DC2626','#FEE2E2']]
-   .map(([l,n,c,t])=>`<div class="kpi"><div class="l"><span class="d" style="background:${c};box-shadow:0 0 0 4px ${t}"></span>${l}</div><div class="v"><b>${fmt(n)}</b><span>บิล</span></div></div>`).join('');
+  $('chips').innerHTML=[['','ALL','#64748B','#E7EAF3'],['WAITING','WAITING','#D97706','#FEF3C7'],['PROG','APPROVED / PROCESSING','#2563EB','#DBEAFE'],['DONE','DONE','#16A34A','#DCFCE7'],['FAILED','FAILED','#DC2626','#FEE2E2']]
+   .map(([k,l,c,t])=>{const n=all.filter(b=>match(b,k)).length,on=st===k;return`<button type="button" class="kpi" data-st="${k}" aria-pressed="${on}" style="${on?`border-color:${c};background:linear-gradient(${t}66,${t}66),#fff`:''}"><span class="l">${l}<span class="d" style="background:${c};box-shadow:0 0 0 4px ${t}"></span></span><span class="v"><b>${fmt(n)}</b><span>บิล</span></span><span class="m"><i style="width:${all.length?n/all.length*100:0}%;background:${c}"></i></span></button>`}).join('');
   $('selCount').textContent=fmt(sb.length);$('selQty').textContent=fmt(sb.reduce((a,b)=>a+b.qty,0));$('selAmt').textContent=fmt(sb.reduce((a,b)=>a+b.amount,0),2);
+  if(!sb.length)$('bulk').value='';
   const n=sb.length,badN=sb.filter(b=>cfErr(b,cdVal(b))).length;$('approve').disabled=!n||badN>0;$('reject').disabled=!n;$('apTxt').textContent=`อนุมัติ ${n} บิล`;
   $('need').textContent=badN?`ยังกรอก Confirm Date ไม่ครบ/ไม่ถูกต้อง ${badN} บิล`:'';
   if(!data){tb.innerHTML='<tr><td colspan="11" class="empty">ยังไม่มีข้อมูล รอ PY อัปโหลดข้อมูลรายวัน</td></tr>';$('shown').textContent='แสดง 0 จาก 0 บิล';$('hdrChk').checked=false;return}
@@ -300,7 +394,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')ddToggle(false)});
 $('hdrChk').onchange=e=>{visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>e.target.checked?sel.add(b.bill_key):sel.delete(b.bill_key));render()};
 $('selAll').onclick=()=>{if(!data)return;visible().filter(b=>SELECTABLE.includes(b.status)).forEach(b=>sel.add(b.bill_key));render()};
 $('clr').onclick=()=>{sel.clear();render()};$('q').oninput=()=>{if(data)render()};
-$('reload').onclick=()=>withLoad(()=>loadBatches(batchId));$('batchSel').onchange=e=>{batchId=e.target.value;sel.clear();withLoad(loadBatch)};
+$('reload').onclick=()=>withLoad(()=>loadBatches(batchId));
+// กด KPI = เลือกสถานะเดียวกับ dropdown
+$('chips').addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(!t)return;st=t.dataset.st;render()});
+// ใส่ Confirm Date ให้ทุกบิลที่เลือก (ข้ามบิลที่วันอยู่นอกช่วง)
+$('bulk').onchange=e=>{const v=e.target.value;if(!data||!v||v<'2000')return;const keys=new Set(selVisible());if(!keys.size){toast('เลือกบิลก่อน');return}
+  let skip=0;data.bills.filter(b=>keys.has(b.bill_key)).forEach(b=>{if(cfErr(b,v))skip++;else cd[b.bill_key]=v});render();if(skip)toast(`ข้าม ${skip} บิลที่วันที่อยู่นอกช่วง`)};
 function selVisible(){return data?visible().filter(b=>sel.has(b.bill_key)).map(b=>b.bill_key):[]}
 async function act(kind){const docs=selVisible();if(!docs.length)return;
   const hid=sel.size-docs.length;   // บิลที่ติ๊กไว้แต่ถูกตัวกรอง/ค้นหาซ่อนอยู่ ไม่รวมในการบันทึก
