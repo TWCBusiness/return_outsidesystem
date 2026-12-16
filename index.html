@@ -141,8 +141,6 @@ tr.sel td{background:#EEF0FF}
 /* แถบสรุปลอยด้านล่าง */
 .sum{position:fixed;left:32px;right:32px;bottom:18px;z-index:15;max-width:1436px;margin:0 auto;background:var(--navy);color:#fff;border:0;border-radius:18px;padding:12px 20px;box-shadow:0 16px 40px rgba(10,16,45,.35)}
 .sum .k,.sum .n em{color:#B6C0E0}
-.sum .bulk{display:flex;align-items:center;gap:8px;font-size:13px}
-.sum .bulk input{height:38px;border:0;border-radius:10px;padding:0 8px;font:inherit;background:#fff;color:var(--ink)}
 #need{color:#FCD34D}
 .sum .btn.bad{background:transparent;color:#FCA5A5;border-color:#7F3B4B}
 #toast{bottom:110px}
@@ -199,7 +197,6 @@ tr.sel td{background:#EEF0FF}
    <div><div class="k">เลือกแล้ว · Selected</div><div class="n"><span id="selCount">0</span> <em>บิล</em></div></div>
    <div><div class="k">จำนวนชิ้น · QTY</div><div class="n" id="selQty">0</div></div>
    <div><div class="k">จำนวนเงิน · AMOUNT</div><div class="n" id="selAmt">0.00</div></div>
-   <label class="bulk">ใส่ Confirm Date ให้บิลที่เลือก <input type="date" id="bulk"></label>
    <div class="sp"></div><div id="need" role="status"></div>
    <button class="btn bad" id="reject" type="button" disabled>ไม่รัน</button>
    <button class="btn go" id="approve" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span id="apTxt">อนุมัติ 0 บิล</span></button>
@@ -289,13 +286,14 @@ let batches=[],calM='';   // calM = เดือนที่แสดงอย�
 const MT=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const bdate=b=>{const m=/^\d{4}-\d{2}-\d{2}/.exec(String(b.run_date||''));return m?m[0]:''};
 const thd=d=>`${+d.slice(8,10)} ${MT[+d.slice(5,7)-1]} ${+d.slice(0,4)+543}`;
+const thisMonth=()=>{const n=new Date();return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`};   // เดือนปัจจุบันตามเวลาเครื่อง
 const binfo=b=>`${b.bills} บิล, รอเลือก ${b.waiting||0}`;
 function renderCal(pickDay){
   const cur=batches.find(b=>String(b.id)===String(batchId));
   $('calLabel').textContent=!batches.length?'-':!cur?'ทุกวัน':bdate(cur)?thd(bdate(cur)):String(cur.run_date);
   const tot=batches.reduce((a,b)=>a+b.bills,0),wt=batches.reduce((a,b)=>a+(b.waiting||0),0);
   $('calAll').textContent=`ทุกวัน (ALL) · ${tot} บิล, รอเลือก ${wt}`;
-  if(!calM){const last=batches.map(bdate).filter(Boolean).sort().pop();const n=new Date();calM=last?last.slice(0,7):`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`}
+  if(!calM)calM=thisMonth();
   const y=+calM.slice(0,4),m=+calM.slice(5,7),lead=new Date(Date.UTC(y,m-1,1)).getUTCDay(),len=new Date(Date.UTC(y,m,0)).getUTCDate();
   $('calMonth').textContent=`${MT[m-1]} ${y+543}`;
   let h='<span></span>'.repeat(lead);
@@ -310,7 +308,7 @@ function renderCal(pickDay){
 }
 function calToggle(on){$('cal').classList.toggle('open',on);$('calBtn').setAttribute('aria-expanded',on?'true':'false')}
 function pickBatch(id){calToggle(false);batchId=String(id);sel.clear();renderCal();withLoad(loadBatch)}
-$('calBtn').onclick=()=>{const on=!$('cal').classList.contains('open');if(on){const c=batches.find(b=>String(b.id)===String(batchId));if(c&&bdate(c))calM=bdate(c).slice(0,7);renderCal()}calToggle(on)};
+$('calBtn').onclick=()=>{const on=!$('cal').classList.contains('open');if(on){const c=batches.find(b=>String(b.id)===String(batchId));calM=c&&bdate(c)?bdate(c).slice(0,7):thisMonth();renderCal()}calToggle(on)};
 const calMove=n=>{const d=new Date(Date.UTC(+calM.slice(0,4),+calM.slice(5,7)-1+n,1));calM=d.toISOString().slice(0,7);renderCal()};
 $('calPrev').onclick=()=>calMove(-1);$('calNext').onclick=()=>calMove(1);
 $('calAll').onclick=()=>pickBatch('ALL');
@@ -358,7 +356,6 @@ function render(){
   $('chips').innerHTML=[['','ALL','#64748B','#E7EAF3'],['WAITING','WAITING','#D97706','#FEF3C7'],['PROG','APPROVED / PROCESSING','#2563EB','#DBEAFE'],['DONE','DONE','#16A34A','#DCFCE7'],['FAILED','FAILED','#DC2626','#FEE2E2']]
    .map(([k,l,c,t])=>{const n=all.filter(b=>match(b,k)).length,on=st===k;return`<button type="button" class="kpi" data-st="${k}" aria-pressed="${on}" style="${on?`border-color:${c};background:linear-gradient(${t}66,${t}66),#fff`:''}"><span class="l">${l}<span class="d" style="background:${c};box-shadow:0 0 0 4px ${t}"></span></span><span class="v"><b>${fmt(n)}</b><span>บิล</span></span><span class="m"><i style="width:${all.length?n/all.length*100:0}%;background:${c}"></i></span></button>`}).join('');
   $('selCount').textContent=fmt(sb.length);$('selQty').textContent=fmt(sb.reduce((a,b)=>a+b.qty,0));$('selAmt').textContent=fmt(sb.reduce((a,b)=>a+b.amount,0),2);
-  if(!sb.length)$('bulk').value='';
   const n=sb.length,badN=sb.filter(b=>cfErr(b,cdVal(b))).length;$('approve').disabled=!n||badN>0;$('reject').disabled=!n;$('apTxt').textContent=`อนุมัติ ${n} บิล`;
   $('need').textContent=badN?`ยังกรอก Confirm Date ไม่ครบ/ไม่ถูกต้อง ${badN} บิล`:'';
   if(!data){tb.innerHTML='<tr><td colspan="11" class="empty">ยังไม่มีข้อมูล รอ PY อัปโหลดข้อมูลรายวัน</td></tr>';$('shown').textContent='แสดง 0 จาก 0 บิล';$('hdrChk').checked=false;return}
@@ -397,9 +394,7 @@ $('clr').onclick=()=>{sel.clear();render()};$('q').oninput=()=>{if(data)render()
 $('reload').onclick=()=>withLoad(()=>loadBatches(batchId));
 // กด KPI = เลือกสถานะเดียวกับ dropdown
 $('chips').addEventListener('click',e=>{const t=e.target.closest('[data-st]');if(!t)return;st=t.dataset.st;render()});
-// ใส่ Confirm Date ให้ทุกบิลที่เลือก (ข้ามบิลที่วันอยู่นอกช่วง)
-$('bulk').onchange=e=>{const v=e.target.value;if(!data||!v||v<'2000')return;const keys=new Set(selVisible());if(!keys.size){toast('เลือกบิลก่อน');return}
-  let skip=0;data.bills.filter(b=>keys.has(b.bill_key)).forEach(b=>{if(cfErr(b,v))skip++;else cd[b.bill_key]=v});render();if(skip)toast(`ข้าม ${skip} บิลที่วันที่อยู่นอกช่วง`)};
+
 function selVisible(){return data?visible().filter(b=>sel.has(b.bill_key)).map(b=>b.bill_key):[]}
 async function act(kind){const docs=selVisible();if(!docs.length)return;
   const hid=sel.size-docs.length;   // บิลที่ติ๊กไว้แต่ถูกตัวกรอง/ค้นหาซ่อนอยู่ ไม่รวมในการบันทึก
